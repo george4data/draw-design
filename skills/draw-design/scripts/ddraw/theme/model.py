@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 from dataclasses import dataclass
+from functools import lru_cache
 from pathlib import Path
 from typing import Any
 
@@ -68,18 +69,35 @@ class Theme:
     def font_family(self, role: str) -> str:
         return str(self.raw["fonts"][role]["family"])
 
-    def palette(self) -> set[str]:
-        """Every opaque colour a compiled diagram may legitimately use (for lint)."""
+    def palette(self) -> frozenset[str]:
+        """Every opaque colour a compiled diagram may legitimately use (for lint).
+
+        Computed once per distinct colour set (~700 composites) and cached across builds.
+        """
+        return _palette(json.dumps(self.raw["colors"], sort_keys=True))
+
+    def _palette_uncached(self) -> set[str]:
         out: set[str] = set()
         alphas = (None, 0.02, 0.03, 0.04, 0.05, 0.08, 0.10, 0.12, 0.20, 0.30, 0.40, 0.50, 0.80, 0.85)
         for role in ROLES:
             for over in ("paper", "paper2"):
                 for a in alphas:
                     out.add(self.solid(role, a, over).lower())
+        # Data ramps (heatmap cells, venn tints, sequential fills): any 0.05 step of the strong roles.
+        for role in ("ink", "accent", "muted", "link"):
+            for step in range(1, 20):
+                out.add(self.solid(role, step / 20).lower())
         for s in self.raw["colors"].get("series", []):
             out.add(color.composite(s, self.solid("paper")).lower())
+            for step in range(1, 20):
+                out.add(color.composite(s, self.solid("paper"), step / 20).lower())
         out.update({"#ffffff", "none"})
         return out
+
+
+@lru_cache(maxsize=16)
+def _palette(colors_json: str) -> frozenset[str]:
+    return frozenset(Theme({"colors": json.loads(colors_json)})._palette_uncached())
 
 
 def normalize(raw: dict[str, Any]) -> dict[str, Any]:

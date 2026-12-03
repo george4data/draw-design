@@ -4,11 +4,34 @@
   "family": "charts",
   "grammar": "axes",
   "wave": 2,
-  "status": "planned",
+  "status": "shipped",
   "feasibility": "medium",
   "budget": {
-    "bars": 8
+    "nodes": 8,
+    "edges": 0,
+    "accent": 1,
+    "bars": 8,
+    "series": 2,
+    "stackSeries": 3
   },
   "reference": "references/type-bar.md",
-  "example": "examples/bar.dd.json"
+  "example": "examples/bar.dd.json",
+  "roles": [
+    "category"
+  ],
+  "directions": [
+    "TB"
+  ],
+  "defaultDirection": "TB",
+  "aliases": [
+    "bar",
+    "bar chart",
+    "column chart",
+    "grouped bars",
+    "stacked bars",
+    "dumbbell",
+    "comparison chart"
+  ],
+  "useWhen": "Compare one quantity across 4–8 categories (or two series per category) on a zero baseline.",
+  "legendBackend": "OTHER"
 }

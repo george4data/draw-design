@@ -1,0 +1,27 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["bitsPerRow", "fields", "source"],
+  "properties": {
+    "bitsPerRow": { "type": "integer", "enum": [8, 16, 32, 64] },
+    "source": { "type": "string", "minLength": 1, "maxLength": 60 },
+    "fields": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 24,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "name", "bits"],
+        "properties": {
+          "id": { "$ref": "#/$defs/id" },
+          "name": { "type": "string", "minLength": 1, "maxLength": 24 },
+          "abbrev": { "type": "string", "minLength": 1, "maxLength": 6 },
+          "offset": { "type": "integer", "minimum": 0 },
+          "bits": { "type": "integer", "minimum": 1, "maximum": 64 },
+          "focal": { "type": "boolean" }
+        }
+      }
+    }
+  }
+}

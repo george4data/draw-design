@@ -1,0 +1,58 @@
+{
+  "ddVersion": 1,
+  "type": "er",
+  "title": "Publishing data model",
+  "description": "Authors write articles; articles are tagged through a join entity. Article is the aggregate root the model is organised around.",
+  "size": "doc-wide",
+  "er": {
+    "entities": [
+      {
+        "id": "author",
+        "name": "Author",
+        "fields": [
+          { "name": "id", "type": "uuid", "key": "pk" },
+          { "name": "handle", "type": "text" },
+          { "name": "name", "type": "text" },
+          { "name": "bio", "type": "text" }
+        ]
+      },
+      {
+        "id": "article",
+        "name": "Article",
+        "root": true,
+        "fields": [
+          { "name": "id", "type": "uuid", "key": "pk" },
+          { "name": "title", "type": "text" },
+          { "name": "slug", "type": "text · unique" },
+          { "name": "body_mdx", "type": "text" },
+          { "name": "published_at", "type": "timestamp" },
+          { "name": "author_id", "type": "uuid", "key": "fk" },
+          { "name": "status", "type": "enum" }
+        ]
+      },
+      {
+        "id": "tag",
+        "name": "Tag",
+        "fields": [
+          { "name": "id", "type": "uuid", "key": "pk" },
+          { "name": "slug", "type": "text · unique" },
+          { "name": "name", "type": "text" }
+        ]
+      },
+      {
+        "id": "article-tag",
+        "name": "ArticleTag",
+        "join": true,
+        "fields": [
+          { "name": "article_id", "type": "uuid", "key": "fk" },
+          { "name": "tag_id", "type": "uuid", "key": "fk" }
+        ]
+      }
+    ],
+    "relations": [
+      { "from": "author", "to": "article", "label": "writes", "cardinality": "1:N" },
+      { "from": "article", "to": "article-tag", "label": "tagged", "cardinality": "1:N" },
+      { "from": "tag", "to": "article-tag", "cardinality": "1:N" }
+    ]
+  }
+}

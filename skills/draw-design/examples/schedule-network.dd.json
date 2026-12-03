@@ -1,0 +1,17 @@
+{
+  "ddVersion": 1,
+  "type": "schedule-network",
+  "title": "Release critical path",
+  "description": "Five tasks with finish-to-start links: scope, build, integrate and release are critical for a nine-day finish; prepare carries one day of float.",
+  "size": "doc-wide",
+  "scheduleNetwork": {
+    "unit": "days",
+    "tasks": [
+      { "id": "a", "name": "Scope", "duration": 2 },
+      { "id": "b", "name": "Build", "duration": 4, "after": ["a"] },
+      { "id": "c", "name": "Prepare", "duration": 3, "after": ["a"] },
+      { "id": "d", "name": "Integrate", "duration": 2, "after": ["b", "c"] },
+      { "id": "e", "name": "Release", "duration": 1, "after": ["d"] }
+    ]
+  }
+}

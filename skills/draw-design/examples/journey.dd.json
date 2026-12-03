@@ -1,0 +1,23 @@
+{
+  "ddVersion": 1,
+  "type": "journey",
+  "title": "Trial to paid: the first week",
+  "description": "One trial user's first week across five stages. Sentiment is high at sign-up and after inviting the team, then drops to its low when an export is blocked at the plan limit with no warning.",
+  "size": "doc-wide",
+  "journey": {
+    "stages": [
+      { "id": "signup", "label": "Sign up", "sentiment": "high", "action": "Create workspace", "touchpoint": "signup form" },
+      { "id": "first-run", "label": "First run", "sentiment": "neutral", "action": "Import first dataset", "touchpoint": "onboarding wizard" },
+      { "id": "invite", "label": "Invite team", "sentiment": "high", "action": "Add 3 teammates", "touchpoint": "email invite" },
+      {
+        "id": "limit",
+        "label": "Hit the limit",
+        "sentiment": "low",
+        "action": "Export blocked mid-report",
+        "touchpoint": "in-app modal",
+        "pain": ["No warning at 80%", "Pricing is 3 clicks away"]
+      },
+      { "id": "upgrade", "label": "Upgrade", "sentiment": "neutral", "action": "Pick annual plan", "touchpoint": "billing page" }
+    ]
+  }
+}

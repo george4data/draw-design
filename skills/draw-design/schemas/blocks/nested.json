@@ -1,0 +1,26 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["levels"],
+  "properties": {
+    "levels": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 8,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "label"],
+        "properties": {
+          "id": { "$ref": "#/$defs/id" },
+          "label": { "type": "string", "minLength": 1, "maxLength": 32 },
+          "note": { "type": "string", "minLength": 1, "maxLength": 40 },
+          "file": { "type": "string", "minLength": 1, "maxLength": 24 },
+          "title": { "type": "string", "minLength": 1, "maxLength": 32 },
+          "focal": { "type": "boolean" }
+        }
+      }
+    },
+    "caption": { "type": "string", "maxLength": 80 }
+  }
+}

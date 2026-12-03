@@ -1,0 +1,36 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["hub", "stations"],
+  "properties": {
+    "hub": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "label"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "label": { "type": "string", "minLength": 1, "maxLength": 24 },
+        "sublabel": { "type": "string", "maxLength": 28 }
+      }
+    },
+    "stations": {
+      "type": "array",
+      "minItems": 5,
+      "maxItems": 8,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "label"],
+        "properties": {
+          "id": { "$ref": "#/$defs/id" },
+          "label": { "type": "string", "minLength": 1, "maxLength": 20 },
+          "sublabel": { "type": "string", "maxLength": 24 },
+          "focal": { "type": "boolean" },
+          "writeBack": { "type": "boolean" },
+          "spokeLabel": { "type": "string", "minLength": 1, "maxLength": 14 }
+        }
+      }
+    },
+    "note": { "type": "string", "maxLength": 80 }
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "ddVersion": 1,
+  "type": "process",
+  "title": "Order to cash",
+  "description": "An order moves from the customer through support, the warehouse and finance; stock allocation in the warehouse is the step that decides whether the order ships on time.",
+  "size": "doc-wide",
+  "process": {
+    "lanes": [
+      { "id": "customer", "label": "Customer", "key": "CUS" },
+      { "id": "support", "label": "Support", "key": "SUP" },
+      { "id": "warehouse", "label": "Warehouse", "key": "WHS" },
+      { "id": "finance", "label": "Finance", "key": "FIN" }
+    ],
+    "steps": [
+      { "id": "order", "label": "Order" },
+      { "id": "verify", "label": "Verify" },
+      { "id": "allocate", "label": "Allocate", "focal": true },
+      { "id": "pack", "label": "Pack" },
+      { "id": "pay", "label": "Pay" },
+      { "id": "close", "label": "Close" }
+    ],
+    "nodes": [
+      { "id": "place", "lane": "customer", "step": "order", "title": "Place order", "flow": "cart → order", "tool": "storefront", "out": "DB" },
+      { "id": "check", "lane": "support", "step": "verify", "title": "Verify order", "flow": "order → cleared", "tool": "service desk", "in": "DB", "out": "DB" },
+      { "id": "allocate", "lane": "warehouse", "step": "allocate", "title": "Allocate stock", "flow": "order → pick list", "tool": "inventory system", "in": "DB", "out": "LS", "focal": true },
+      { "id": "pack", "lane": "warehouse", "step": "pack", "title": "Pick and pack", "flow": "list → shipment", "tool": "handheld scanner", "in": "LS", "out": "FL" },
+      { "id": "capture", "lane": "finance", "step": "pay", "title": "Capture payment", "flow": "shipment → receipt", "tool": "payment gateway", "in": "FL", "out": "TB" },
+      { "id": "close", "lane": "support", "step": "close", "title": "Close order", "flow": "receipt → closed", "tool": "service desk", "in": "TB" }
+    ],
+    "flows": [
+      { "from": "place", "to": "check" },
+      { "from": "check", "to": "allocate" },
+      { "from": "allocate", "to": "pack" },
+      { "from": "pack", "to": "capture" },
+      { "from": "capture", "to": "close" },
+      { "from": "check", "to": "capture", "trigger": true }
+    ]
+  }
+}

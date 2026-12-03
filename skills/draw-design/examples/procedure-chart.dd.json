@@ -1,0 +1,71 @@
+{
+  "ddVersion": 1,
+  "type": "procedure-chart",
+  "title": "Expense claim reimbursement",
+  "description": "A fictional expense claim moves from requester to approver to finance; the day it waits in the approver's tray is the delay the chart exists to show.",
+  "size": "fit",
+  "procedureChart": {
+    "procedure": "exp-001",
+    "charted": "2026-11-27",
+    "analyst": "J. Doe",
+    "columns": [
+      { "id": "requester", "label": "Requester" },
+      { "id": "approver", "label": "Approver" },
+      { "id": "finance", "label": "Finance office" }
+    ],
+    "artifacts": [
+      { "id": "exp-001-a1", "title": "Expense claim form", "copies": 1, "source": "requester", "disposition": "file" },
+      { "id": "exp-001-a2", "title": "Payment voucher", "copies": 1, "source": "finance", "disposition": "move" }
+    ],
+    "steps": [
+      {
+        "personnel": { "id": "exp-001-01", "symbol": "operation", "text": "Completes claim", "role": "requester" },
+        "paperwork": [
+          { "id": "exp-001-02", "symbol": "origination", "artifact": "exp-001-a1", "column": "requester", "text": "Claim created", "minutes": 15 }
+        ]
+      },
+      {
+        "personnel": { "id": "exp-001-03", "symbol": "move", "text": "Takes claim to approver", "role": "requester" },
+        "paperwork": [
+          { "id": "exp-001-04", "symbol": "move", "artifact": "exp-001-a1", "column": "requester", "text": "Claim moved", "distance": 40, "handoff": "exp-h1" }
+        ]
+      },
+      {
+        "paperwork": [
+          { "id": "exp-001-05", "symbol": "delay", "artifact": "exp-001-a1", "column": "approver", "text": "Claim waited in tray", "minutes": 1440, "focal": true }
+        ]
+      },
+      {
+        "personnel": { "id": "exp-001-06", "symbol": "inspection", "text": "Checks receipt against claim", "role": "approver" },
+        "paperwork": [
+          { "id": "exp-001-07", "symbol": "inspection", "artifact": "exp-001-a1", "column": "approver", "text": "Claim verified", "minutes": 10 }
+        ]
+      },
+      {
+        "personnel": { "id": "exp-001-08", "symbol": "move", "text": "Sends claim to finance", "role": "approver" },
+        "paperwork": [
+          { "id": "exp-001-09", "symbol": "move", "artifact": "exp-001-a1", "column": "approver", "text": "Claim moved", "handoff": "exp-h2" }
+        ]
+      },
+      {
+        "personnel": { "id": "exp-001-10", "symbol": "operation", "text": "Keys amount into voucher", "role": "finance" },
+        "paperwork": [
+          { "id": "exp-001-11", "symbol": "information-take-off", "artifact": "exp-001-a1", "column": "finance", "text": "Amount taken off", "minutes": 5, "target": "exp-001-a2" },
+          { "id": "exp-001-12", "symbol": "origination", "artifact": "exp-001-a2", "column": "finance", "text": "Voucher created" }
+        ]
+      },
+      {
+        "personnel": { "id": "exp-001-13", "symbol": "operation", "text": "Files claim", "role": "finance" },
+        "paperwork": [
+          { "id": "exp-001-14", "symbol": "file", "artifact": "exp-001-a1", "column": "finance", "text": "Claim filed", "minutes": 2 }
+        ]
+      },
+      {
+        "personnel": { "id": "exp-001-15", "symbol": "move", "text": "Releases voucher to bank", "role": "finance" },
+        "paperwork": [
+          { "id": "exp-001-16", "symbol": "move", "artifact": "exp-001-a2", "column": "finance", "text": "Voucher released to bank" }
+        ]
+      }
+    ]
+  }
+}

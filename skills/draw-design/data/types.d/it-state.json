@@ -4,11 +4,36 @@
   "family": "structural",
   "grammar": "layered",
   "wave": 3,
-  "status": "planned",
+  "status": "shipped",
   "feasibility": "medium",
   "budget": {
-    "nodes": 16
+    "zones": 4,
+    "nodes": 16,
+    "edges": 16,
+    "accent": 4
   },
   "reference": "references/type-it-state.md",
-  "example": "examples/it-state.dd.json"
+  "example": "examples/it-state.dd.json",
+  "roles": [
+    "backend",
+    "store",
+    "external"
+  ],
+  "directions": [
+    "LR",
+    "TB"
+  ],
+  "defaultDirection": "LR",
+  "aliases": [
+    "current state",
+    "as-is landscape",
+    "legacy landscape",
+    "before the platform",
+    "pain points map",
+    "current IT landscape"
+  ],
+  "useWhen": "The legacy landscape before a modernization: systems by phase or department, manual hand-offs and the pain points.",
+  "legendBackend": "SYSTEM",
+  "edgeLabelMax": 8,
+  "icons": true
 }

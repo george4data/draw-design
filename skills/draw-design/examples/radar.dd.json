@@ -1,0 +1,17 @@
+{
+  "ddVersion": 1,
+  "type": "radar",
+  "title": "Object storage for the lakehouse",
+  "description": "Four storage backends scored 0–10 on five workload dimensions; MinIO, the recommended option, is the focal series and leads on small files, operations and Iceberg integration.",
+  "radar": {
+    "axes": ["Small-file handling", "Large-object reads", "Write throughput", "Operational simplicity", "Iceberg integration"],
+    "max": 10,
+    "series": [
+      { "id": "minio", "label": "MinIO · recommended", "values": [9, 8, 9, 9, 9], "focal": true },
+      { "id": "s3", "label": "Amazon S3", "values": [6, 10, 9, 5, 8] },
+      { "id": "ceph", "label": "Ceph", "values": [7, 7, 7, 4, 6] },
+      { "id": "gcs", "label": "Google Cloud Storage", "values": [6, 9, 8, 6, 7] }
+    ],
+    "note": "One accent: colour is reserved for the recommended option."
+  }
+}

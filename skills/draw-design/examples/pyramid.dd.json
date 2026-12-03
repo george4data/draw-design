@@ -1,0 +1,16 @@
+{
+  "ddVersion": 1,
+  "type": "pyramid",
+  "title": "The publishing pyramid",
+  "description": "Four content levels from daily short posts at the base to a flagship book at the apex; each level is rarer and compounds more than the one below it.",
+  "pyramid": {
+    "levels": [
+      { "id": "book", "label": "Flagship book", "sublabel": "every 3–5 years", "note": "the apex", "focal": true },
+      { "id": "guides", "label": "Long-form guides", "sublabel": "quarterly · 4,000+ words", "note": "~4/yr" },
+      { "id": "essays", "label": "Essays", "sublabel": "weekly · 800–1,500 words", "note": "~48/yr" },
+      { "id": "posts", "label": "Short posts", "sublabel": "daily · ~200 words", "note": "~240/yr" }
+    ],
+    "axis": "rarer · fewer · compounds",
+    "note": "The base funds the apex. The apex defines the base."
+  }
+}

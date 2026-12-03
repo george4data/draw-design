@@ -1,0 +1,32 @@
+{
+  "ddVersion": 1,
+  "type": "dp-security-matrix",
+  "title": "Platform access by AD group",
+  "description": "Access levels of five AD groups across five data-platform components; external partners read only the shared BI dashboards.",
+  "dpSecurityMatrix": {
+    "roles": [
+      { "name": "Data Engineer", "code": "GRP-DATA-ENG" },
+      { "name": "Data Scientist", "code": "GRP-DATA-SCI" },
+      { "name": "Analyst", "code": "GRP-ANALYST" },
+      { "name": "Administrator", "code": "GRP-ADMIN" },
+      { "name": "External Partner", "code": "GRP-PARTNER" }
+    ],
+    "components": [
+      { "name": "Object storage", "hint": "S3", "access": ["rw", "read", "none", "full", "none"] },
+      { "name": "Query engine", "hint": "SQL", "access": ["rw", "read", "read", "full", "read"] },
+      { "name": "Notebooks", "hint": "PY", "access": ["rw", "rw", "none", "full", "none"] },
+      { "name": "BI tool", "hint": "DASH", "access": ["rw", "read", "rw", "full", "read"] },
+      { "name": "Orchestrator", "hint": "DAG", "access": ["rw", "read", "none", "full", "none"] }
+    ],
+    "labels": { "full": "Admin", "rw": "Write", "read": "Read", "none": "None" },
+    "cells": [
+      {
+        "component": "BI tool",
+        "role": "External Partner",
+        "sub": "shared dashboards",
+        "focal": true,
+        "key": "Partner read boundary"
+      }
+    ]
+  }
+}

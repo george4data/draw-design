@@ -1,0 +1,56 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["columns", "nodes", "flows"],
+  "properties": {
+    "columns": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 6,
+      "items": { "type": "string", "minLength": 1, "maxLength": 24 }
+    },
+    "unit": { "type": "string", "minLength": 1, "maxLength": 8 },
+    "nodes": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 16,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "label", "column"],
+        "properties": {
+          "id": { "$ref": "#/$defs/id" },
+          "label": { "type": "string", "minLength": 1, "maxLength": 24 },
+          "column": { "type": "integer", "minimum": 0, "maximum": 5 },
+          "value": { "type": "number" }
+        }
+      }
+    },
+    "flows": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 24,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["from", "to", "value"],
+        "properties": {
+          "from": { "$ref": "#/$defs/id" },
+          "to": { "$ref": "#/$defs/id" },
+          "value": { "type": "number" },
+          "focal": { "type": "boolean" }
+        }
+      }
+    },
+    "keys": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "flow": { "type": "string", "minLength": 1, "maxLength": 32 },
+        "focal": { "type": "string", "minLength": 1, "maxLength": 32 },
+        "node": { "type": "string", "minLength": 1, "maxLength": 32 }
+      }
+    },
+    "note": { "type": "string", "maxLength": 100 }
+  }
+}

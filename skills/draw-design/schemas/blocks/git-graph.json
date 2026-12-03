@@ -1,0 +1,48 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["lanes", "commits"],
+  "properties": {
+    "lanes": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 5,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id"],
+        "properties": {
+          "id": { "$ref": "#/$defs/id" },
+          "label": { "type": "string", "minLength": 1, "maxLength": 24 }
+        }
+      }
+    },
+    "commits": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 16,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "lane", "column"],
+        "properties": {
+          "id": { "$ref": "#/$defs/id" },
+          "lane": { "$ref": "#/$defs/id" },
+          "column": { "type": "integer", "minimum": 0, "maximum": 15 },
+          "parent": { "$ref": "#/$defs/id" },
+          "merge": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "items": { "$ref": "#/$defs/id" }
+          },
+          "label": { "type": "string", "minLength": 1, "maxLength": 16 },
+          "tag": { "type": "string", "minLength": 1, "maxLength": 16 },
+          "focal": { "type": "boolean" }
+        }
+      }
+    },
+    "focalLabel": { "type": "string", "minLength": 1, "maxLength": 24 },
+    "note": { "type": "string", "maxLength": 80 }
+  }
+}

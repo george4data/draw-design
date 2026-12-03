@@ -1,0 +1,17 @@
+{
+  "ddVersion": 1,
+  "type": "fishbone",
+  "size": "doc-wide",
+  "title": "Why checkout p99 latency spiked",
+  "description": "Root-cause analysis of a 90-minute checkout latency incident: five investigated categories with findings; a missing index on a fast-growing table in the data category is the confirmed root cause.",
+  "fishbone": {
+    "effect": { "id": "effect", "label": "Checkout p99 latency 4x for 90 minutes" },
+    "bones": [
+      { "id": "deploy", "label": "Deploy", "causes": ["config drift", "canary skipped"] },
+      { "id": "data", "label": "Data", "focal": true, "causes": ["index missing on orders.created_at", "table 3x forecast"] },
+      { "id": "runtime", "label": "Runtime", "causes": ["GC pauses", "connection pool cap 20"] },
+      { "id": "observability", "label": "Observability", "causes": ["no p99 alert", "dashboard sampled at 5m"] },
+      { "id": "people", "label": "People", "causes": ["on-call handover mid-incident"] }
+    ]
+  }
+}

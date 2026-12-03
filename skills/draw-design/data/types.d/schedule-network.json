@@ -1,0 +1,37 @@
+{
+  "slug": "schedule-network",
+  "name": "Schedule network",
+  "family": "time",
+  "grammar": "layered",
+  "wave": 3,
+  "status": "shipped",
+  "feasibility": "medium",
+  "budget": {
+    "nodes": 8,
+    "edges": 12,
+    "accent": 2,
+    "tasks": 8,
+    "ranks": 5
+  },
+  "reference": "references/type-schedule-network.md",
+  "example": "examples/schedule-network.dd.json",
+  "roles": [
+    "task"
+  ],
+  "directions": [
+    "LR"
+  ],
+  "defaultDirection": "LR",
+  "aliases": [
+    "schedule network",
+    "critical path",
+    "critical path method",
+    "cpm",
+    "pert chart",
+    "precedence diagram",
+    "activity on node",
+    "float analysis"
+  ],
+  "useWhen": "Which finish-to-start chain sets completion and where the float is: 2–8 tasks with durations, ES/EF/LS/LF/TF computed.",
+  "legendBackend": "TASK"
+}

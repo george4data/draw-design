@@ -1,0 +1,38 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "filled",
+    "unit"
+  ],
+  "properties": {
+    "total": {
+      "type": "integer",
+      "const": 100
+    },
+    "filled": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "unit": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 20
+    },
+    "focal": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 99
+    },
+    "focalKey": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 40
+    },
+    "note": {
+      "type": "string",
+      "maxLength": 80
+    }
+  }
+}

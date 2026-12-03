@@ -1,0 +1,72 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["lanes", "steps", "nodes"],
+  "properties": {
+    "lanes": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 6,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "label", "key"],
+        "properties": {
+          "id": { "$ref": "#/$defs/id" },
+          "label": { "type": "string", "minLength": 1, "maxLength": 16 },
+          "key": { "type": "string", "pattern": "^[A-Z0-9&]{2,3}$" }
+        }
+      }
+    },
+    "steps": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 12,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "label"],
+        "properties": {
+          "id": { "$ref": "#/$defs/id" },
+          "label": { "type": "string", "minLength": 1, "maxLength": 10 },
+          "focal": { "type": "boolean" }
+        }
+      }
+    },
+    "nodes": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 12,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "lane", "step", "title"],
+        "properties": {
+          "id": { "$ref": "#/$defs/id" },
+          "lane": { "$ref": "#/$defs/id" },
+          "step": { "$ref": "#/$defs/id" },
+          "title": { "type": "string", "minLength": 1, "maxLength": 20 },
+          "flow": { "type": "string", "minLength": 1, "maxLength": 24 },
+          "tool": { "type": "string", "minLength": 1, "maxLength": 24 },
+          "in": { "enum": ["LS", "DB", "TB", "FL", "WB"] },
+          "out": { "enum": ["LS", "DB", "TB", "FL", "WB"] },
+          "focal": { "type": "boolean" }
+        }
+      }
+    },
+    "flows": {
+      "type": "array",
+      "maxItems": 16,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["from", "to"],
+        "properties": {
+          "from": { "$ref": "#/$defs/id" },
+          "to": { "$ref": "#/$defs/id" },
+          "trigger": { "type": "boolean" }
+        }
+      }
+    }
+  }
+}

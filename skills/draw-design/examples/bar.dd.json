@@ -1,0 +1,20 @@
+{
+  "ddVersion": 1,
+  "type": "bar",
+  "title": "Sprint velocity, S1–S8",
+  "description": "Story points completed in each of eight sprints on a zero baseline; sprint 5 is the record high at 110 points.",
+  "bar": {
+    "axis": "Story points",
+    "bars": [
+      { "id": "s1", "label": "S1", "value": 72 },
+      { "id": "s2", "label": "S2", "value": 88 },
+      { "id": "s3", "label": "S3", "value": 95 },
+      { "id": "s4", "label": "S4", "value": 78 },
+      { "id": "s5", "label": "S5", "value": 110, "focal": true },
+      { "id": "s6", "label": "S6", "value": 102 },
+      { "id": "s7", "label": "S7", "value": 85 },
+      { "id": "s8", "label": "S8", "value": 93 }
+    ],
+    "keys": { "focal": "Sprint 5 · record high", "other": "Other sprints" }
+  }
+}

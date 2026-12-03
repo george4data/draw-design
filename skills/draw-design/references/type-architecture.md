@@ -1,7 +1,7 @@
 # Architecture
 
 **Use when** you show components and their connections in one snapshot: services, stores, clients and external systems, grouped into tiers or trust boundaries.
-**Don't use** for message order over time (sequence, planned), a single process with decisions (flowchart), or before/after topology changes (architecture delta, planned).
+**Don't use** for message order over time (sequence), a single process with decisions (flowchart), or before/after topology changes (`architecture-delta`).
 
 ## Layout grammar
 

@@ -33,6 +33,8 @@ class Cell:
     relative: bool = False
     points: list[Point] = field(default_factory=list)
     offset: Point = (0.0, 0.0)
+    source_point: Point | None = None  # free edge end points (no source/target cell)
+    target_point: Point | None = None
     source: str = ""
     target: str = ""
     visible: bool = True
@@ -186,6 +188,7 @@ def _page(pid: str, name: str, model: ET.Element) -> DrawPage:
         base, style = parse_style(cell_el.get("style", ""))
         points: list[Point] = []
         offset: Point = (0.0, 0.0)
+        ends: dict[str, Point] = {}
         if g is not None:
             arr = g.find("Array")
             if arr is not None:
@@ -193,6 +196,8 @@ def _page(pid: str, name: str, model: ET.Element) -> DrawPage:
             for p in g.findall("mxPoint"):
                 if p.get("as") == "offset":
                     offset = (_num(p, "x"), _num(p, "y"))
+                elif p.get("as") in ("sourcePoint", "targetPoint"):
+                    ends[p.get("as", "")] = (_num(p, "x"), _num(p, "y"))
         cell = Cell(
             id=cid,
             parent=cell_el.get("parent", ""),
@@ -206,6 +211,8 @@ def _page(pid: str, name: str, model: ET.Element) -> DrawPage:
             relative=g is not None and g.get("relative") == "1",
             points=points,
             offset=offset,
+            source_point=ends.get("sourcePoint"),
+            target_point=ends.get("targetPoint"),
             source=cell_el.get("source", ""),
             target=cell_el.get("target", ""),
             visible=cell_el.get("visible", "1") != "0",
@@ -260,6 +267,10 @@ def _absolute(page: DrawPage) -> None:
             start = (s.abs_box.cx, s.abs_box.cy)
         if end is None and t is not None and t.abs_box is not None:
             end = (t.abs_box.cx, t.abs_box.cy)
+        if start is None and c.source_point is not None:
+            start = (c.source_point[0] + ox, c.source_point[1] + oy)
+        if end is None and c.target_point is not None:
+            end = (c.target_point[0] + ox, c.target_point[1] + oy)
         path = ([start] if start else []) + pts + ([end] if end else [])
         c.path = path
 

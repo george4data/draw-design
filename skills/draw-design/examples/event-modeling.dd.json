@@ -1,0 +1,34 @@
+{
+  "ddVersion": 1,
+  "type": "event-modeling",
+  "title": "Review workflow, illustrated",
+  "description": "An illustrative three-stage event model: each command emits one past-tense event and each event projects one read model. Publishing is the stage the figure focuses on.",
+  "size": "doc-wide",
+  "eventModeling": {
+    "stages": [
+      {
+        "id": "submit",
+        "label": "Submit",
+        "command": { "label": "Submit finding" },
+        "event": { "label": "FindingSubmitted" },
+        "readModel": { "label": "Open findings" }
+      },
+      {
+        "id": "publish",
+        "label": "Publish",
+        "focal": true,
+        "command": { "label": "Publish review" },
+        "event": { "label": "ReviewPublished" },
+        "readModel": { "label": "Published reviews" }
+      },
+      {
+        "id": "close",
+        "label": "Close",
+        "command": { "label": "Close case" },
+        "event": { "label": "CaseClosed" },
+        "readModel": { "label": "Closed cases" }
+      }
+    ],
+    "note": "Illustrative flow · stage order, not elapsed time"
+  }
+}

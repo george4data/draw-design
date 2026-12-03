@@ -4,11 +4,34 @@
   "family": "charts",
   "grammar": "axes",
   "wave": 3,
-  "status": "planned",
+  "status": "shipped",
   "feasibility": "medium",
   "budget": {
-    "bars": 8
+    "nodes": 8,
+    "edges": 0,
+    "accent": 1,
+    "bars": 8,
+    "subtotals": 1
   },
   "reference": "references/type-waterfall.md",
-  "example": "examples/waterfall.dd.json"
+  "example": "examples/waterfall.dd.json",
+  "roles": [
+    "total",
+    "subtotal",
+    "delta"
+  ],
+  "directions": [
+    "TB"
+  ],
+  "defaultDirection": "TB",
+  "aliases": [
+    "waterfall",
+    "waterfall chart",
+    "bridge chart",
+    "budget bridge",
+    "p&l walk",
+    "variance walk"
+  ],
+  "useWhen": "Walk a start total through signed contributions to an end total (3–8 bars) that must add up.",
+  "legendBackend": "OTHER"
 }

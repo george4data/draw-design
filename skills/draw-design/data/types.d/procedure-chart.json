@@ -1,0 +1,39 @@
+{
+  "slug": "procedure-chart",
+  "name": "Procedure chart",
+  "family": "process",
+  "grammar": "lanes",
+  "wave": 3,
+  "status": "shipped",
+  "feasibility": "medium",
+  "budget": {
+    "nodes": 24,
+    "edges": 32,
+    "accent": 2,
+    "steps": 12,
+    "columns": 5,
+    "artifacts": 3,
+    "handoffs": 6
+  },
+  "reference": "references/type-procedure-chart.md",
+  "example": "examples/procedure-chart.dd.json",
+  "roles": [
+    "personnel",
+    "paperwork"
+  ],
+  "directions": [
+    "TB"
+  ],
+  "defaultDirection": "TB",
+  "aliases": [
+    "procedure chart",
+    "paperwork flow",
+    "forms flow",
+    "document flow chart",
+    "methods study",
+    "afman procedure chart",
+    "records workflow"
+  ],
+  "useWhen": "An administrative procedure where the paperwork matters: who handles each form, where it waits, who checks it and where each copy ends up.",
+  "legendBackend": "ACTIVITY"
+}

@@ -1,0 +1,222 @@
+{
+  "comment": "Upstream hashes at the last sync, written by scripts/check-upstream.py --lock.",
+  "commit": "8a6398c",
+  "types": {
+    "architecture": {
+      "reference": "28260c9c0a72fe17ddf6eed7b1fff01c04f58f62bbb7147c45372574c9e38eea",
+      "screenshot": "fe1bd4eaecb3171a9400f2867e9869bb1c797a8deef33dd614b510e2e023cdf8"
+    },
+    "architecture-delta": {
+      "reference": "e5813f26e1fb924863efe70db36f112e1b9570e47335d7f6fa6e46473136e4e5",
+      "screenshot": "12badf2b07c97e808f04caaed4216a2280815e5c2d5c0aa93c1191ed8799c26d"
+    },
+    "axonometric-plan": {
+      "reference": "be8ead6d582df5c19fdf611f7540c058f166929293155ab40ddc3ef524232ba6",
+      "screenshot": "ee2605e104112d2a4ffb432f4f7dd1fb4adf930c94baa665798f02c6b368e9fe"
+    },
+    "bar": {
+      "reference": "0e4d2c7b1df4b1c7a1c47c27db1d298f810bc73f4eb30186eda9827518d38f5b",
+      "screenshot": "495dd54625f87b0b8bc6da38c7b1627bc6074b3be944bd58c8d9e77c75c16684"
+    },
+    "data-flow": {
+      "reference": "ad1cd8358c9360663200f5100a199e57e43a4e6702982752220ad423127941e8",
+      "screenshot": "e432aef46bc5a567f490a77989a9ad814a7c9681faa8accd40d41468265a982e"
+    },
+    "db-schema": {
+      "reference": "91f017b8813cfc63d775809d18659971d0aa5982967af94d47def31690713083",
+      "screenshot": "b655659e0dad7fafa4f33517899f60db08279938b9274adbb0d6ad2e250d6783"
+    },
+    "dependency": {
+      "reference": "1ed31b9888c79533e42da4b5ba5bf3ddad71fc843fb6beab797a99456cb64c08",
+      "screenshot": "811a15f19d0a8565fef4bfcad003c157bc29841e32ebfbb214b784d1daff7af0"
+    },
+    "deployment": {
+      "reference": "296adfee79069e8fd8f9a19012cca731c5cc237990a0274ca1a8a807173c9fec",
+      "screenshot": "4c0558fd517d72b4c2d25be117f4401e3a0b9921cfd3ef6824aacc49a7099b4b"
+    },
+    "dp-integration": {
+      "reference": "b84195582b3daa1139dced192253ba97dd6984cfd7ba9a0da76a44588f744119",
+      "screenshot": "bf1a0d00141b0b10026bbf9c37ec0ac96af85d43555ca45d39ea1a0ee26d372f"
+    },
+    "dp-security-matrix": {
+      "reference": "209f4870ec19d90eff1ab80ecfe0062f3a5075c3b666b1a3a900a27260ba8832",
+      "screenshot": "6b06c03b5ac8eb97b197839ca0905959fb152f43d74d7e1909fb9f1916e2fd43"
+    },
+    "er": {
+      "reference": "d1495abeb6f5004bd89fface17d3767ebab71c8450dca195b055e18bf3132c57",
+      "screenshot": "248a860afeae6d17cf8029130bf610bc84515a6f6397024a102f96c4e489ff1c"
+    },
+    "event-modeling": {
+      "reference": "b0d8d8a5ba2064cedde94db16c01986e72ac2a22536270635a59710cf6591a76",
+      "screenshot": "9b16f4b4e6683ecb553312b9935cad1fd70de0711165a231bab4e2002f7ed8dc"
+    },
+    "exploded": {
+      "reference": "785b904ce1a1be806824c97a5719578a2c32c931fb424d0a1a69c4480a527152",
+      "screenshot": "bc5447fb4af265086848e870da6b8c4584112eab713fdf45a16d8d32ed9d9b49"
+    },
+    "fishbone": {
+      "reference": "3441d3c73334813bf55cf1d0d96ea1aa4f9e46a60001ba83dfe9442be1745f8b",
+      "screenshot": "504b3f331edb151d71e0d78fe0ef35d172e6fef0543b049225ce46a814e11303"
+    },
+    "flowchart": {
+      "reference": "231b9890e4bdf5afb51ccfbeafb45d01d1d3e13b3970d8494e37450b113f1185",
+      "screenshot": "c2e43da7f2cb2a4b43c8f8c1767a1f511ed9c7abde0fbd312c8430a58316bbe8"
+    },
+    "gantt": {
+      "reference": "3580a844aadd48d36e5190485fb9a2f369f592a26184eadb964eb916dbc0e42a",
+      "screenshot": "1760c55cca684058fe3ccc04012d7f3858346f434a290aa1e9671cd379dd0830"
+    },
+    "git-graph": {
+      "reference": "ebfd6b561fe25f20a7550bdca895350438568e81f6e6fb112da15f9b9737de3a",
+      "screenshot": "91a9d1a622c236e0940b572688db773d0eb0ee740740d533c4994346a0b6f157"
+    },
+    "heatmap": {
+      "reference": "9ea18de9d461abd8afddef34c7658812ea7f2b22e45fbc3b03caa1099765966a",
+      "screenshot": "fcc5ac842da8d09b8b685aa52ba6d2032465a4029a73aa094554079e1ee6817e"
+    },
+    "high-level": {
+      "reference": "f9629c9b3dd4b85da3a19c762d0f5fd58213b5e3994ad783b2033f4e83260264",
+      "screenshot": "1390f65db4184c81339cd2149b592c7a8e44b5e05a15aca7d3ef791168def50f"
+    },
+    "it-state": {
+      "reference": "b5c35f1703a53e3ca4196352912898e5ea5f1fce054a40d4a3568629535cd7ec",
+      "screenshot": "ef265ffaacb370e48d3daeb3c2879c8e79df43fd96fdfaeec40aaf2138d434cf"
+    },
+    "journey": {
+      "reference": "85be7b12d841aec1638d67ad9a599d313a9d42300e35af675a87a0a3e67d9b6f",
+      "screenshot": "097b14df982a79eeb8b849f18137a3e3060e8227ce9aed8c9037bc88b499d790"
+    },
+    "kanban": {
+      "reference": "447a8a231d5bb1e822945a02e8bd4adc219b0791bb0182cab48680fbbd88d045",
+      "screenshot": "30ca6b2f42a2e2a6615927a449f168cfc3b8b087154a9971ddf0d065783f21ce"
+    },
+    "layers": {
+      "reference": "a822afe4e06ffaf9793f5466810e2504c020e6ae3abd0b9e53c6f7b1368f2609",
+      "screenshot": "ce19b85e3cba34339bb806c1cf5db0492630dd05b40703736fb7a5d3922388a1"
+    },
+    "line": {
+      "reference": "f29a97ab0e72b23365304dfda6640503e37244eaad2c3851069585a569814089",
+      "screenshot": "04ed8d905c095e8a84528afb409ade710d57bb71b56094a11e2816fdb1284e26"
+    },
+    "loop": {
+      "reference": "9ac996dfa83f41064477f10b61b6bdd2b0ceaefa6053b87432554668adf22af6",
+      "screenshot": "eb045c02c90a3f1e822ad02b0a8c8e9f8c05992efd862516c87815c68a64cd71"
+    },
+    "medallion": {
+      "reference": "a1af03521adb53431766a559e05c984ee07871fd3cf495cf63146999f56f6f42",
+      "screenshot": "047e920accd86f9f2e83f56de781ab197b3d545cd6b26c244f770fc835e64194"
+    },
+    "nested": {
+      "reference": "c16da375df52f047748c65276f564a1b0d7d2dd420170b92dbf7cdac68981516",
+      "screenshot": "59d9f78b32ffeb6e61c5132dc66229dd3f864a239b614a81510ead913c347b55"
+    },
+    "org-chart": {
+      "reference": "fd64716f3f419f41785c40fbabb96b36cfddcdfd0cc7ee444585f3e2b528f9c9",
+      "screenshot": "78d1fde26d26ed245cae876b49ef232dcba3c031a3bab5fced4a19e676b20c22"
+    },
+    "packet-structure": {
+      "reference": "2e5364a34819c686140abe10520643966f96bd1d38e1853374fd5b8a6fae4b6c",
+      "screenshot": "efc1002e4e9a2811212333ab476ce46426846d6ae9240582058f3778380e685e"
+    },
+    "polar": {
+      "reference": "11237fa0be82c3c6e963bc1aaed20283d839c7570dadfd0805e202ea129edba0",
+      "screenshot": "12c6b4d8797707f944a3891f7dbddec50bc9abc062ca5b559dffd9912ae9c59c"
+    },
+    "procedure-chart": {
+      "reference": "101f8780b93d64dc6eb4c03e1a30b80508d485b294f908329f13332649464dcc",
+      "screenshot": "fe866257d45c05ef8a5e42a2e269aa3095faae94b81b1a7232ddcaf9824f28d9"
+    },
+    "process": {
+      "reference": "cefb9669074ecbc7cd4c78dccb941db1ae52b5bbdc5f20b66edcdf05ea7e2928",
+      "screenshot": "e52b3d1537ab57510f9c2a1f0c55b76ccc36ff48b3ba0bf8b63829c0a5524eb2"
+    },
+    "pyramid": {
+      "reference": "c21ef0c6f3832eb30f0cd1aef0e0ec72b6758abbb1b8128acf36e81384679714",
+      "screenshot": "1a2910233e4e4109493624ba6be665e0f8c5401d3f25f0e672eb038e350d4a26"
+    },
+    "quadrant": {
+      "reference": "eb7d542ddac72e2e1a75cb7ca64ddb67901283859413a133a332137e7fb9e5b1",
+      "screenshot": "25f63cbfdd04ad1b21af2e6e5962cf2b5ede048650037fb69544f1bb637aa984"
+    },
+    "radar": {
+      "reference": "49c66e7921e1fd7575cf879852c41aa86e0db7f98b0c8105e3103202af49f563",
+      "screenshot": "c2b0ae01fa89710856ec0b61f13edd7a69c1e08d08532923f136b2c1876a049e"
+    },
+    "requirement-traceability": {
+      "reference": "7e4861050a1a3edb93bdc1f05c2fd8578186bfe29e24158b93de580cc90720eb",
+      "screenshot": "7e9c46dabe5ac42138fd55ed632736ba6d418b84ea09da13379dc9138da921f4"
+    },
+    "sankey": {
+      "reference": "874866a0867e56525f11f38a11b442b9c33f02f416b632ee76aced7f3bfc2bb5",
+      "screenshot": "c9420788abdde6e8af1eaac91f6ccc43404b31f05f64e8762d8a9571d1fa2412"
+    },
+    "sbgn": {
+      "reference": "56de1ca4d3b2a8e3bf9b6b490bbe8165d963875213a67960a1c67cf3bb8036a8",
+      "screenshot": "1f9726b53d80ceba9e349584f163d48817fba62f5df4a501efa8fccb063faa53"
+    },
+    "scatter": {
+      "reference": "e0066ff48cf7af900eea5570abeb060ca8ebbbc60676ac677cfca997c2062b6c",
+      "screenshot": "96051c45981d0c387444b2386cf888817a49b51687f702f6e4125be065e54907"
+    },
+    "schedule-network": {
+      "reference": "f4b5dbff04a02377b8ba90a9a4b00a3421bb014e89c157e6623c8b7a0cb9ea76",
+      "screenshot": "3cd3fbc30a9f742ae63be793ca6f175b99438da7a762555b428a35e620d79abe"
+    },
+    "sequence": {
+      "reference": "e3a109d4983a951ff670346c352529e48619c1e81db1774edfa6f05d3e93f778",
+      "screenshot": "84abdd95b790fbef6139e9ccc4f75c954d7c83cb0881d14d9e2400ea2c1d14c9"
+    },
+    "service-blueprint": {
+      "reference": "ae0475dc5972273d3ff2ab0bf53ae9947e8e35f59decef85f4422459c60c64ca",
+      "screenshot": "abc6eb3aa96281f821749dcb7983e77084db1257bd5d6d848a0172677346fce9"
+    },
+    "state": {
+      "reference": "9c8ed85762d5bbb3672907bc1664ebf94bcc72850efbacf33d5ee12731053122",
+      "screenshot": "aababfa09a1cce0deb0ae9fa3234b57f34842893cd0f7c510d8bc90dfe1e0e9e"
+    },
+    "steps": {
+      "reference": "2eb15d75d99d0ef37659c417a2730194cae7804f320953cd04096aa6fc0e6c23",
+      "screenshot": "e111727d6461fe95c56a5e0535b7179d94886ef2eb41fb0aac10c7765611902d"
+    },
+    "story-map": {
+      "reference": "0ab4fae3de1f9909e20f27ca30414c5574fd8af583c28e1f55ba2af1b50f51fc",
+      "screenshot": "ec97db99f89730ed08779f90941e2e4884fb2a6aaea6e189713162044618038a"
+    },
+    "swimlane": {
+      "reference": "b4c38b21b508e7fa32ab70b2ab605784cdf74bbb2492f200b1539e4247fb6fc5",
+      "screenshot": "4b6b6165bcdb3197c9d6af7f25162094a7cb6339f06bc9436355d0fc586de150"
+    },
+    "timeline": {
+      "reference": "a6b4ad26c05957835705229579f8c733b32791de9d01f9f268fea8a70228f501",
+      "screenshot": "425b2eb748d973576b6911abb5a816b30f03f6c61dbfa0f24221dc8f0962d134"
+    },
+    "tree": {
+      "reference": "60194950ef4e46725d7670d93e405a7d4b9af44bf775c549b8f3ce63ca6ce15c",
+      "screenshot": "b6b951d0d3942d472e79e6992156a298389a1563f33d69b4998654d12fb4a0e8"
+    },
+    "treemap": {
+      "reference": "7c80b1aa7f3fff205ec74261d874971f5bb09324e3cd357d58c0214acdbbf2de",
+      "screenshot": "4f09e93a054863524677459a37d89917c315b1957a0732093bf6bde655f283e9"
+    },
+    "uml-class": {
+      "reference": "2940353d4c0afeb25b8d5e830e3408d5fdec3c4c89504739f5d847e064ad12c2",
+      "screenshot": "b00f0d8f810ec578413cc337035fc73a5326b255174f1078182ddf6f13be8339"
+    },
+    "unit-grid": {
+      "reference": "f27f319d8d68348adcf99221f9c3e54bfca6fa2c9cf20c4afab5222719b26eca",
+      "screenshot": "0aa355eabdc6ccc6d33becb8b287a3c2245fc094353d6ae247e0d654398990fb"
+    },
+    "venn": {
+      "reference": "7ead49ed70f1b2506beb83e9c84862d7dbc63f1225f0e50ecc6e2b1b4a632b38",
+      "screenshot": "eb5aa2993241b44d64742bb398f7695180b3f8e362db3a2a0c054ce9b0ad60dc"
+    },
+    "wardley": {
+      "reference": "4060402f648fa2ec858850f532675f52ac5d5df0b209c9c9450cc3df332114fb",
+      "screenshot": "0e94217e660971678b9860a91a9298ab982909ed1d8fe7492564b5e2b3bdd9bc"
+    },
+    "waterfall": {
+      "reference": "07db1d30ce52356884b9c7005ad473434c6104257eee0252e3487209e59d0da9",
+      "screenshot": "5adc19963412696b89b4eefa1597a26f287110b75d366e447c60bcc58c9298ea"
+    }
+  }
+}

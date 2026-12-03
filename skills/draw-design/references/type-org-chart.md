@@ -1,7 +1,7 @@
 # Org chart
 
 **Use when** you show who owns, routes or escalates what: teams, people or agents, reporting lines and escalation paths.
-**Don't use** for software component hierarchies (tree) or for process handoffs (flowchart, swimlane planned).
+**Don't use** for software component hierarchies (tree) or for process handoffs (flowchart, swimlane).
 
 ## Layout grammar
 

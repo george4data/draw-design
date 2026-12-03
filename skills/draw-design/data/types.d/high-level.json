@@ -4,9 +4,33 @@
   "family": "structural",
   "grammar": "layered",
   "wave": 3,
-  "status": "planned",
+  "status": "shipped",
   "feasibility": "medium",
-  "budget": {},
+  "budget": {
+    "nodes": 14,
+    "edges": 14,
+    "accent": 4
+  },
   "reference": "references/type-high-level.md",
-  "example": "examples/high-level.dd.json"
+  "example": "examples/high-level.dd.json",
+  "roles": [
+    "backend",
+    "external"
+  ],
+  "directions": [
+    "LR"
+  ],
+  "defaultDirection": "LR",
+  "aliases": [
+    "high-level architecture",
+    "data stack overview",
+    "end-to-end data platform",
+    "platform overview",
+    "stack on kubernetes",
+    "data lake overview"
+  ],
+  "useWhen": "An end-to-end data stack under a phase banner (sources \u2192 ingestion \u2192 storage \u2192 analysis \u2192 visualization) on an orchestrator.",
+  "legendBackend": "CLUSTER COMPONENT",
+  "edgeLabelMax": 10,
+  "icons": true
 }

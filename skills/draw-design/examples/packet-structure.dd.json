@@ -1,0 +1,18 @@
+{
+  "ddVersion": 1,
+  "type": "packet-structure",
+  "title": "Frame header layout",
+  "description": "An illustrative 64-bit frame: version, flags, length and kind fill the first 32-bit row and the sequence number fills the second; the kind field is highlighted.",
+  "size": "doc-wide",
+  "packetStructure": {
+    "bitsPerRow": 32,
+    "source": "Illustrative frame schema",
+    "fields": [
+      { "id": "version", "name": "Version", "bits": 4 },
+      { "id": "flags", "name": "Flags", "bits": 4 },
+      { "id": "length", "name": "Length", "bits": 16 },
+      { "id": "kind", "name": "Kind", "bits": 8, "focal": true },
+      { "id": "sequence", "name": "Sequence", "bits": 32 }
+    ]
+  }
+}

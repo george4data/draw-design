@@ -4,12 +4,32 @@
   "family": "process",
   "grammar": "lanes",
   "wave": 2,
-  "status": "planned",
+  "status": "shipped",
   "feasibility": "easy",
   "budget": {
+    "nodes": 12,
+    "edges": 16,
+    "accent": 3,
     "lanes": 6,
     "steps": 12
   },
   "reference": "references/type-process.md",
-  "example": "examples/process.dd.json"
+  "example": "examples/process.dd.json",
+  "roles": [
+    "step"
+  ],
+  "directions": [
+    "LR"
+  ],
+  "defaultDirection": "LR",
+  "aliases": [
+    "process",
+    "process map",
+    "business process",
+    "responsibility map",
+    "handoff map",
+    "workflow with inputs and outputs"
+  ],
+  "useWhen": "A multi-actor process where who does each step, its data in/out and its tool must be legible.",
+  "legendBackend": "STEP"
 }

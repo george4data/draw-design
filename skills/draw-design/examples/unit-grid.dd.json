@@ -1,0 +1,15 @@
+{
+  "ddVersion": 1,
+  "type": "unit-grid",
+  "eyebrow": "Release gate · checklist",
+  "title": "Release readiness: 64 of 100 checks pass",
+  "description": "A 10 by 10 unit grid: 64 of 100 release checks are complete and 36 remain; the 64th check, the security sign-off, is highlighted.",
+  "unitGrid": {
+    "total": 100,
+    "filled": 64,
+    "unit": "check",
+    "focal": 63,
+    "focalKey": "Security sign-off · editorial focus",
+    "note": "Illustrative"
+  }
+}

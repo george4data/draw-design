@@ -1,0 +1,24 @@
+{
+  "ddVersion": 1,
+  "type": "gantt",
+  "title": "Q2 launch plan",
+  "description": "Seven tasks in three phases from April to June 2026; the design review gate at the end of May decides whether development continues into launch.",
+  "size": "doc-wide",
+  "gantt": {
+    "today": "2026-05-04",
+    "phases": [
+      { "id": "discovery", "label": "Discovery" },
+      { "id": "design", "label": "Design" },
+      { "id": "launch", "label": "Launch" }
+    ],
+    "tasks": [
+      { "id": "research", "label": "Market research", "phase": "discovery", "start": "2026-04-01", "end": "2026-04-21" },
+      { "id": "interviews", "label": "User interviews", "phase": "discovery", "start": "2026-04-13", "end": "2026-05-03" },
+      { "id": "wireframes", "label": "Wireframes", "phase": "design", "start": "2026-04-27", "end": "2026-05-17" },
+      { "id": "prototype", "label": "Prototype", "phase": "design", "start": "2026-05-04", "end": "2026-05-31" },
+      { "id": "review", "label": "Design review", "phase": "design", "start": "2026-06-01", "end": "2026-06-10", "tag": "Gate", "focal": true },
+      { "id": "build", "label": "Development", "phase": "launch", "start": "2026-05-25", "end": "2026-06-26" },
+      { "id": "beta", "label": "Beta testing", "phase": "launch", "start": "2026-06-15", "end": "2026-06-30" }
+    ]
+  }
+}

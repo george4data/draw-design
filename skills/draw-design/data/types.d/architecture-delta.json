@@ -4,12 +4,32 @@
   "family": "structural",
   "grammar": "bespoke",
   "wave": 3,
-  "status": "planned",
+  "status": "shipped",
   "feasibility": "medium",
   "budget": {
-    "nodes": 8,
-    "edges": 10
+    "nodes": 16,
+    "edges": 20,
+    "accent": 2
   },
   "reference": "references/type-architecture-delta.md",
-  "example": "examples/architecture-delta.dd.json"
+  "example": "examples/architecture-delta.dd.json",
+  "roles": [
+    "backend"
+  ],
+  "directions": [
+    "LR"
+  ],
+  "defaultDirection": "LR",
+  "aliases": [
+    "architecture diff",
+    "before and after architecture",
+    "migration diagram",
+    "as-is to-be",
+    "topology change",
+    "system delta"
+  ],
+  "useWhen": "A migration or redesign as two synchronized snapshots (Before · Changes · After) with every change named in a ledger.",
+  "legendBackend": "COMPONENT",
+  "edgeLabelMax": 20,
+  "upperLabels": false
 }

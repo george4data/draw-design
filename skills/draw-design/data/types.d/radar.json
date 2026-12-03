@@ -4,12 +4,33 @@
   "family": "charts",
   "grammar": "radial",
   "wave": 4,
-  "status": "planned",
+  "status": "shipped",
   "feasibility": "hard",
   "budget": {
+    "nodes": 5,
+    "edges": 0,
+    "accent": 1,
     "axes": 5,
     "series": 5
   },
   "reference": "references/type-radar.md",
-  "example": "examples/radar.dd.json"
+  "example": "examples/radar.dd.json",
+  "roles": [
+    "axis"
+  ],
+  "directions": [
+    "TB"
+  ],
+  "defaultDirection": "TB",
+  "aliases": [
+    "radar",
+    "spider chart",
+    "spider",
+    "web chart",
+    "capability matrix",
+    "scorecard",
+    "star plot"
+  ],
+  "useWhen": "Compare 3–5 entities on 3–5 criteria scored on one normalised 0–N scale (capability scorecard).",
+  "legendBackend": "OTHER"
 }

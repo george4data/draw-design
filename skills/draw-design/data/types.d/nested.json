@@ -4,11 +4,31 @@
   "family": "structural",
   "grammar": "containment",
   "wave": 1,
-  "status": "planned",
+  "status": "shipped",
   "feasibility": "easy",
   "budget": {
-    "levels": 6
+    "levels": 6,
+    "nodes": 1,
+    "edges": 0,
+    "accent": 1
   },
   "reference": "references/type-nested.md",
-  "example": "examples/nested.dd.json"
+  "example": "examples/nested.dd.json",
+  "roles": [
+    "scope"
+  ],
+  "directions": [
+    "TB"
+  ],
+  "defaultDirection": "TB",
+  "aliases": [
+    "nested",
+    "containment",
+    "concentric scopes",
+    "scope boundaries",
+    "blast radius",
+    "folder nesting"
+  ],
+  "useWhen": "Hierarchy through containment (3–5 scopes, outer = broader): config inheritance, trust zones, blast radius.",
+  "legendBackend": "SCOPE"
 }

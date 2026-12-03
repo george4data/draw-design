@@ -1,0 +1,49 @@
+{
+  "ddVersion": 1,
+  "type": "deployment",
+  "title": "Checkout in production",
+  "description": "Cloudflare at the edge forwards HTTPS to the ingress pod in prod eu-west-1; three app replicas call the RDS primary over TLS, which streams WAL to a standby.",
+  "size": "doc-wide",
+  "deployment": {
+    "zones": [
+      {
+        "id": "edge",
+        "label": "Edge",
+        "nodes": [
+          { "id": "cdn", "label": "Cloudflare", "kind": "CDN", "role": "external", "artifacts": [{ "name": "edge-cache", "version": "v1.2" }] }
+        ]
+      },
+      {
+        "id": "prod",
+        "label": "prod / eu-west-1",
+        "nodes": [
+          { "id": "ingress", "label": "ingress", "kind": "POD", "artifacts": [{ "name": "nginx-ingress", "version": "v1.11" }] },
+          {
+            "id": "app",
+            "label": "app",
+            "kind": "POD",
+            "replicas": 3,
+            "artifacts": [
+              { "name": "checkout-api", "version": "v2.4.1" },
+              { "name": "sidecar-otel", "version": "v0.9" }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "data",
+        "label": "Data",
+        "nodes": [
+          { "id": "rds-primary", "label": "rds-primary", "kind": "MANAGED", "focal": true, "artifacts": [{ "name": "postgres", "version": "16.2" }] },
+          { "id": "rds-standby", "label": "rds-standby", "kind": "MANAGED", "role": "store", "artifacts": [{ "name": "postgres", "version": "16.2" }] }
+        ]
+      }
+    ],
+    "paths": [
+      { "from": "cdn", "to": "ingress", "label": "HTTPS:443" },
+      { "from": "ingress", "to": "app", "label": "HTTP:8080" },
+      { "from": "app", "to": "rds-primary", "label": "TLS:5432" },
+      { "from": "rds-primary", "to": "rds-standby", "label": "WAL STREAM", "async": true, "focal": true }
+    ]
+  }
+}

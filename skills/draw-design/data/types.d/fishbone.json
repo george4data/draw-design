@@ -4,11 +4,33 @@
   "family": "strategy",
   "grammar": "bespoke",
   "wave": 3,
-  "status": "planned",
+  "status": "shipped",
   "feasibility": "easy",
   "budget": {
-    "bones": 6
+    "nodes": 7,
+    "edges": 0,
+    "accent": 2,
+    "bones": 6,
+    "causes": 18
   },
   "reference": "references/type-fishbone.md",
-  "example": "examples/fishbone.dd.json"
+  "example": "examples/fishbone.dd.json",
+  "roles": [
+    "effect",
+    "category"
+  ],
+  "directions": [
+    "LR"
+  ],
+  "defaultDirection": "LR",
+  "aliases": [
+    "fishbone",
+    "ishikawa",
+    "cause and effect",
+    "root cause analysis",
+    "root-cause diagram",
+    "post-mortem causes"
+  ],
+  "useWhen": "Root-cause analysis of one observed effect: up to 6 cause categories with up to 3 sub-causes each.",
+  "legendBackend": "CATEGORY"
 }

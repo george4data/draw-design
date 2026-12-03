@@ -38,7 +38,6 @@ def mutate(fn: Any) -> dict[str, Any]:
         (lambda d: d["nodes"][0].update(id="Bad Id"), ("SPEC-007", "/nodes/0/id")),
         (lambda d: d["edges"][0].update(label="A VERY LONG LABEL"), ("LR-C007", "/edges/0/label")),
         (lambda d: d.update(type="sequencee"), ("SPEC-010", "/type")),
-        (lambda d: d.update(type="sankey"), ("SPEC-011", "/type")),
         (lambda d: d["nodes"][1].update(id="web"), ("SPEC-020", "/nodes/1/id")),
         (lambda d: d["nodes"][0].update(role="database"), ("SPEC-021", "/nodes/0/role")),
         (lambda d: d["nodes"][0].update(zone="nowhere"), ("SPEC-022", "/nodes/0/zone")),
@@ -48,6 +47,10 @@ def mutate(fn: Any) -> dict[str, Any]:
 )
 def test_invalid_specs_point_at_the_problem(mutation: Any, expected: tuple[str, str]) -> None:
     assert expected in codes(mutate(mutation))
+
+
+def test_planned_type_is_refused(planned_sankey: str) -> None:
+    assert ("SPEC-011", "/type") in codes(mutate(lambda d: d.update(type=planned_sankey)))
 
 
 def test_did_you_mean_for_enum_and_keys() -> None:

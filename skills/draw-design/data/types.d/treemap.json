@@ -4,11 +4,32 @@
   "family": "charts",
   "grammar": "grid",
   "wave": 3,
-  "status": "planned",
+  "status": "shipped",
   "feasibility": "medium",
   "budget": {
+    "nodes": 8,
+    "edges": 0,
+    "accent": 1,
     "cells": 8
   },
   "reference": "references/type-treemap.md",
-  "example": "examples/treemap.dd.json"
+  "example": "examples/treemap.dd.json",
+  "roles": [
+    "part"
+  ],
+  "directions": [
+    "LR"
+  ],
+  "defaultDirection": "LR",
+  "aliases": [
+    "treemap",
+    "tree map",
+    "part of whole",
+    "share of total",
+    "budget breakdown",
+    "disk usage map",
+    "market share"
+  ],
+  "useWhen": "One total split into 4–8 parts where what dominates, and by how much, is the story (area = value).",
+  "legendBackend": "PART"
 }

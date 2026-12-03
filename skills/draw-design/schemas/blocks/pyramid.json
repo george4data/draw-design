@@ -1,0 +1,28 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["levels"],
+  "properties": {
+    "orientation": { "enum": ["pyramid", "funnel"] },
+    "levels": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 6,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "label"],
+        "properties": {
+          "id": { "$ref": "#/$defs/id" },
+          "label": { "type": "string", "minLength": 1, "maxLength": 28 },
+          "sublabel": { "type": "string", "minLength": 1, "maxLength": 36 },
+          "note": { "type": "string", "minLength": 1, "maxLength": 20 },
+          "value": { "type": "number", "minimum": 0 },
+          "focal": { "type": "boolean" }
+        }
+      }
+    },
+    "axis": { "type": "string", "minLength": 1, "maxLength": 40 },
+    "note": { "type": "string", "maxLength": 80 }
+  }
+}

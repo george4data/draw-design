@@ -1,0 +1,35 @@
+{
+  "ddVersion": 1,
+  "type": "requirement-traceability",
+  "title": "Account access: every requirement traced",
+  "description": "Four account-access requirements traced from the review brief to a design element and a test; REQ-04 has no verification yet.",
+  "requirementTraceability": {
+    "rows": [
+      {
+        "source": { "id": "SRC-01", "label": "Review brief §1" },
+        "requirement": { "id": "REQ-01", "label": "Retain decision source" },
+        "satisfiedBy": { "id": "DES-01", "label": "Decision record" },
+        "verifiedBy": { "id": "TST-01", "label": "Source link check" }
+      },
+      {
+        "source": { "id": "SRC-02", "label": "Review brief §2" },
+        "requirement": { "id": "REQ-02", "label": "Show missing evidence" },
+        "satisfiedBy": { "id": "DES-02", "label": "Coverage report" },
+        "verifiedBy": { "id": "TST-02", "label": "Gap display check" }
+      },
+      {
+        "source": { "id": "SRC-03", "label": "Review brief §3" },
+        "requirement": { "id": "REQ-03", "label": "Lock after five failures" },
+        "satisfiedBy": { "id": "DES-03", "label": "Lockout policy" },
+        "verifiedBy": { "id": "TST-03", "label": "Lockout test" }
+      },
+      {
+        "source": { "id": "SRC-03", "label": "Review brief §3" },
+        "requirement": { "id": "REQ-04", "label": "Export trace IDs" },
+        "satisfiedBy": { "id": "DES-04", "label": "Trace export" },
+        "focal": true
+      }
+    ],
+    "note": "Illustrative trace · one open verification gap"
+  }
+}

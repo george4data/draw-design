@@ -1282,7 +1282,7 @@ flowchart TB
 - **FR-030** Coordinate system: origin at the frame's top-left; every structural value is a multiple of 4. The header height is derived from the ramp (`title size + eyebrow + 16`, rounded up to 4).
 - **FR-031** Z-order (draw.io paints in document order): background layer (frame) → zones/containers → edges → edge labels → nodes → badges/tags → callouts. Edge labels are children of their edge, so they paint with it. Nodes after edges means lines sit behind boxes, as the reference requires ("draw arrows before boxes").
 - **FR-032** Layers: `background` (frame, locked), `diagram` (all content), `annotations` (callouts, optional), `notes` (ledger, hidden, locked).
-- **FR-033** Legend auto-derivation: one item per *used* node treatment (excluding `backend` when it is the only one) and per used edge kind, in a fixed order (focal, backend, store, external, input, optional, security; then edges accent, default, link, async, return). The legend is omitted when only one treatment and one edge kind are used (LR-L001).
+- **FR-033** Legend auto-derivation: one item per *used* node treatment (excluding `backend` when it is the only one) and per used edge kind, in a fixed order (focal, backend, store, external, input, optional, security; then edges accent, default, link, async, return). The legend is omitted when only one treatment and one edge kind are used (LR-L001). A type module may replace the automatic legend with its own keys, including custom swatches for marks that are not node treatments (ADR 0015); the page legend is the only legend renderer.
 
 ### 11.2 Grammar engines
 
@@ -1401,7 +1401,7 @@ flowchart LR
 
 - **FR-053** S3/S4 are allowed only for types whose registry entry sets `strategy` accordingly. Data marks keep their data values in `UserObject` attributes (`dd-value`, `dd-series`, `dd-category`) so type lint rules can re-verify them (e.g. bar height ∝ value).
 
-### 12.4 Catalog (all 50 reference types)
+### 12.4 Catalog (all 54 reference types)
 
 Feasibility: **E** = native shapes, simple placement; **M** = native shapes but computed geometry / waypoints; **H** = needs S3 stencils. Wave = delivery wave (§12.5).
 
@@ -1457,6 +1457,10 @@ Feasibility: **E** = native shapes, simple placement; **M** = native shapes but 
 | 48 | `sankey` | charts | Quantity splitting/merging | exactly 3 columns, node bars 12px, height ∝ qty (one k), cubic ribbons with horizontal tangents, conservation, ≤8 nodes / 12 flows | ribbons = S3 stencils | H | 4 |
 | 49 | `exploded` | spatial | Parts of one object pulled apart | 2:1 dimetric `iso(x,y,z)`, 2–5 parts, gap formula, shaded faces, right label column, back-to-front paint | faces = S3 stencils; labels native | H | 4 |
 | 50 | `axonometric-plan` | spatial | Floor/site from above at an angle | same projection, walls 6 units, furniture to scale, topological paint order, ≤8 tags / 40 boxes | faces = S3 stencils | H | 4 |
+| 51 | `git-graph` | time | Branches, merges, release cuts and hotfixes over time | lane pitch 140 (2–3 lanes) or 96 (4–5); column pitch ≤120 on one grid; 16px dots, merge ring; elbow connectors, no arrowheads; ≤5 lanes / 16 commits / 2 accent | ellipse nodes + pre-routed waypoint edges (`endArrow=none`) | E | 3 |
+| 52 | `packet-structure` | data | Which fields occupy which bit positions | ruler with thinned boundary labels; width = bits × px; absolute offsets and ranges; rows fully covered, no field crosses a row; ≤6 rows / 9 fields / 1 accent | rects + child text; ticks as `line` cells | E | 3 |
+| 53 | `procedure-chart` | process | People and paperwork through an administrative procedure | rows 72; personnel column + ≤4 element columns; one lane per artifact; move + labelled handoff; ≤12 steps / 24 activities / 3 artifacts / 6 handoffs | native shapes + S3 stencils for the symbols; pre-routed edges | M | 3 |
+| 54 | `schedule-network` | time | Critical path and float (CPM) | exact-decimal CPM; rank columns; equal boxes 192–240×176 with 8 fields; critical = 2px ink, not accent; ≤8 tasks / 12 links / 5 ranks | rects with child text; routed edges, `open` arrowhead | M | 3 |
 
 ### 12.5 Delivery waves
 
@@ -1751,7 +1755,7 @@ flowchart TD
 | LR-T006 | warn | CJK/Hangul labels ≥ 12px and not in mono slots | CJK rules |
 | LR-T007 | error | Theme passes the contrast contract (delegates to `ddraw theme check`) | contrast contract |
 | **Legend & annotation** ||||
-| LR-L001 | error | Legend present when > 1 node treatment or edge kind is used; covers every used one and nothing extra | legend rule |
+| LR-L001 | error | Legend present when > 1 node treatment or edge kind is used; covers every used one and no unused treatment or edge kind (a type's custom mark keys are allowed, ADR 0015) | legend rule |
 | LR-L002 | error | Legend is a horizontal strip in the bottom 60px, not floating | legend rule |
 | LR-L003 | warn | Callouts sit in margins, not over the diagram area | annotation rules |
 | **Safety** ||||
@@ -2309,7 +2313,7 @@ flowchart LR
 ---
 
 
-### 22.10 Implementation status (updated 2026-11-17)
+### 22.10 Implementation status (updated 2026-12-02)
 
 Built and verified in the first development session. Agents picking up work should start from this list.
 
@@ -2321,8 +2325,8 @@ Built and verified in the first development session. Agents picking up work shou
 | Text measure, page composition, legend (T-1.5, T-1.6) | **done** | Legend rows wrap; `fit` preset |
 | Router (T-1.7) | **done** | Fan ports, A* with late-bend preference, rip-up and reroute, bus routing, self-loops; 120-seed fuzz green |
 | Lint core (T-1.8) | **mostly done** | LR-S001–S007, G001/G003/G004, B001–B004, C001–C007, T001/T002/T005, L001, X001/X002. Not yet: G002, T003, T004, T006, L002, L003, X003, LR-I* (icons) |
-| Engines | **done:** layered, lanes, lifelines, tidy tree, bands. **Not yet:** containment, cell grid, axes, radial, time scale, projection | |
-| Shipped types | **8 of 50:** architecture, flowchart, sequence, swimlane, state, tree, org-chart, layers | Wave 1 still missing: er, nested |
+| Engines | **done:** layered, lanes, lifelines, tidy tree, bands (wrapped as hooks in `layout/engines.py`), axes (`layout/axes.py`), cell grid (`layout/grid.py`), time scale (`layout/timescale.py`), S3 computed stencils (`layout/stencil.py`, ADR 0008), 2:1 dimetric projection (`layout/types/_iso.py`); containment and radial live inside type modules | Every shipped type, the original eight included, is a type module (ADR 0014); `pipeline.compose` no longer dispatches on the grammar. Decoration polylines (`ExtraCell.points`) for chart series, curves and rays. One page legend for every type, with custom keys for marks (ADR 0015) |
+| Shipped types | **54 of 54:** Waves 1–4 complete plus the four later upstream types (§12.4 rows 51–54). Wave 3: data-flow, service-blueprint, journey, story-map, event-modeling, requirement-traceability, dp-security-matrix, fishbone, wardley, architecture-delta, it-state, high-level, dp-integration, medallion, line, scatter, waterfall, treemap, unit-grid, polar, loop, sbgn, git-graph, packet-structure, procedure-chart, schedule-network. Wave 4 (S3 stencils): radar, sankey, exploded, axonometric-plan | Not built: chart variants (slopegraph, bump, ridgeline, streamgraph, bubble, beeswarm, box-plot, marimekko), horizontal simple bars, dependency `arc-diagram`, venn clipped tint. Per-type approximations are listed under *draw.io notes* in each `references/type-<slug>.md` |
 | Build pipeline, CLI (T-1.24) | **done** | `build validate new types schema lint export preview doctor theme profile import icons` |
 | SKILL.md and references (T-2.1, T-2.2) | **done** for shipped scope | `style-guide.md` and `layout-budget.md` generated by `scripts/gen-docs.py` |
 | Profiles and marker resolution (T-2.3) | **done** | Onboarding from URL, skill, folder or `.drawio` (T-2.4, T-3.20) not started |
@@ -2336,7 +2340,7 @@ Built and verified in the first development session. Agents picking up work shou
 | Variants: full editorial, sketch (T-3.17, T-4.29) | **partial** | dark removed (ADR 0011); full and sketch flag are emitted but the full layout is not built |
 | Evals (T-3.23) | **not started** | |
 
-Suggested next tasks, in order: `er` and `nested` types (finishes Wave 1), vendor group zones (T-3.25: AWS VPC/region, GCP project), redraw import with Mermaid (T-3.18, T-3.19), then Wave 2 types.
+Suggested next tasks, in order: vendor group zones (T-3.25), redraw import with Mermaid (T-3.18, T-3.19), the chart variants listed above.
 
 ## 23. Risks and mitigations
 
@@ -2377,6 +2381,7 @@ Suggested next tasks, in order: `er` and `nested` types (finishes Wave 1), vendo
 | OQ-08 | Bundle fonts (OFL) in the skill for deterministic exports? | No (size); doctor recommends install |
 | OQ-09 | Do we keep the reference's exact default palette, or define our own default skin? | Keep (proven contrast), credit in THIRD_PARTY_LICENSES |
 | OQ-13 | Does Cursor install a root-level plugin (`"source": "./"`) from GitHub, and does the skill run end to end in `cursor-agent`? | Assume yes (schema allows it); verify by hand and record the result in ADR 0013 |
+| OQ-14 | Upstream `diagram-design` (2.6.192) added git-graph, packet-structure, procedure-chart and schedule-network after the pinned reference `f6db0de`. Do they join the catalog (§12.4) and which wave? | **Resolved 2026-12-02:** added as §12.4 rows 51–54, Wave 3, shipped as type modules. Reference re-pinned to upstream `8a6398c`; `scripts/check-upstream.py` (`make upstream`) now reports new or changed upstream types against `data/upstream.lock.json` |
 
 ---
 

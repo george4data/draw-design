@@ -1,0 +1,82 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["x", "y"],
+  "properties": {
+    "x": {
+      "type": ["string", "array"],
+      "minLength": 1,
+      "maxLength": 16,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9-]*$",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": { "type": "string", "minLength": 1, "maxLength": 16, "pattern": "^[A-Za-z0-9][A-Za-z0-9-]*$" }
+    },
+    "y": {
+      "type": ["string", "array"],
+      "minLength": 1,
+      "maxLength": 16,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9-]*$",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": { "type": "string", "minLength": 1, "maxLength": 16, "pattern": "^[A-Za-z0-9][A-Za-z0-9-]*$" }
+    },
+    "quadrants": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "tl": { "type": "string", "minLength": 1, "maxLength": 20 },
+        "tr": { "type": "string", "minLength": 1, "maxLength": 20 },
+        "bl": { "type": "string", "minLength": 1, "maxLength": 20 },
+        "br": { "type": "string", "minLength": 1, "maxLength": 20 }
+      }
+    },
+    "focalQuadrant": { "type": "string", "enum": ["tl", "tr", "bl", "br"] },
+    "items": {
+      "type": "array",
+      "maxItems": 20,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "label", "x", "y"],
+        "properties": {
+          "id": { "$ref": "#/$defs/id" },
+          "label": { "type": "string", "minLength": 1, "maxLength": 24 },
+          "x": { "type": "number", "minimum": 0, "maximum": 100 },
+          "y": { "type": "number", "minimum": 0, "maximum": 100 },
+          "focal": { "type": "boolean" }
+        }
+      }
+    },
+    "cells": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 4,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "quadrant", "title"],
+        "properties": {
+          "id": { "$ref": "#/$defs/id" },
+          "quadrant": { "type": "string", "enum": ["tl", "tr", "bl", "br"] },
+          "title": { "type": "string", "minLength": 1, "maxLength": 24 },
+          "description": {
+            "type": "array",
+            "maxItems": 3,
+            "items": { "type": "string", "minLength": 1, "maxLength": 36 }
+          },
+          "focal": { "type": "boolean" }
+        }
+      }
+    },
+    "keys": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "focal": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "other": { "type": "string", "minLength": 1, "maxLength": 40 }
+      }
+    },
+    "note": { "type": "string", "maxLength": 80 }
+  }
+}

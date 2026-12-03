@@ -1,0 +1,29 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["stages"],
+  "properties": {
+    "stages": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 7,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "title"],
+        "properties": {
+          "id": { "$ref": "#/$defs/id" },
+          "number": { "type": "string", "pattern": "^[0-9A-Za-z]{1,3}$" },
+          "title": { "type": "string", "minLength": 1, "maxLength": 24 },
+          "description": {
+            "type": "array",
+            "maxItems": 2,
+            "items": { "type": "string", "minLength": 1, "maxLength": 32 }
+          },
+          "focal": { "type": "boolean" }
+        }
+      }
+    },
+    "note": { "type": "string", "maxLength": 80 }
+  }
+}

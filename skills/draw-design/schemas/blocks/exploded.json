@@ -1,0 +1,55 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["parts"],
+  "properties": {
+    "parts": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 5,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "label", "rect"],
+        "properties": {
+          "id": { "$ref": "#/$defs/id" },
+          "label": { "type": "string", "minLength": 1, "maxLength": 24 },
+          "sublabel": { "type": "string", "minLength": 1, "maxLength": 32 },
+          "rect": {
+            "type": "array",
+            "minItems": 4,
+            "maxItems": 4,
+            "items": { "type": "number", "minimum": -400, "maximum": 400 }
+          },
+          "r": { "type": "number", "minimum": 0, "maximum": 200 },
+          "t": { "type": "number", "minimum": 2, "maximum": 160 },
+          "level": { "type": "integer", "minimum": 0, "maximum": 4 },
+          "kind": { "enum": ["solid", "housing"] },
+          "wall": { "type": "number", "minimum": 2, "maximum": 40 },
+          "focal": { "type": "boolean" },
+          "insets": {
+            "type": "array",
+            "maxItems": 4,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["rect"],
+              "properties": {
+                "rect": {
+                  "type": "array",
+                  "minItems": 4,
+                  "maxItems": 4,
+                  "items": { "type": "number", "minimum": -400, "maximum": 400 }
+                },
+                "r": { "type": "number", "minimum": 0, "maximum": 200 }
+              }
+            }
+          }
+        }
+      }
+    },
+    "spread": { "enum": ["normal", "wide"] },
+    "focalKey": { "type": "string", "minLength": 1, "maxLength": 24 },
+    "note": { "type": "string", "maxLength": 100 }
+  }
+}

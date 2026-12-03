@@ -4,11 +4,32 @@
   "family": "structural",
   "grammar": "layered",
   "wave": 2,
-  "status": "planned",
+  "status": "shipped",
   "feasibility": "medium",
   "budget": {
-    "edges": 14
+    "nodes": 9,
+    "edges": 14,
+    "accent": 2,
+    "ranks": 4
   },
   "reference": "references/type-dependency.md",
-  "example": "examples/dependency.dd.json"
+  "example": "examples/dependency.dd.json",
+  "roles": [
+    "backend",
+    "external"
+  ],
+  "directions": [
+    "TB"
+  ],
+  "defaultDirection": "TB",
+  "aliases": [
+    "dependency graph",
+    "dependency diagram",
+    "package graph",
+    "module dependencies",
+    "import graph",
+    "fan-in"
+  ],
+  "useWhen": "What depends on what when a node has several dependents (fan-in) or one cycle must be shown.",
+  "legendBackend": "INTERNAL"
 }

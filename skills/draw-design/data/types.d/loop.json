@@ -4,11 +4,32 @@
   "family": "process",
   "grammar": "radial",
   "wave": 3,
-  "status": "planned",
+  "status": "shipped",
   "feasibility": "medium",
   "budget": {
+    "nodes": 9,
+    "edges": 16,
+    "accent": 1,
     "stations": 8
   },
   "reference": "references/type-loop.md",
-  "example": "examples/loop.dd.json"
+  "example": "examples/loop.dd.json",
+  "roles": [
+    "hub",
+    "station"
+  ],
+  "directions": [
+    "LR"
+  ],
+  "defaultDirection": "LR",
+  "aliases": [
+    "loop",
+    "flywheel",
+    "feedback loop",
+    "reinforcing loop",
+    "virtuous cycle",
+    "operating loop"
+  ],
+  "useWhen": "A cycle of 5–8 stations that returns to its start while every pass writes back to one shared hub.",
+  "legendBackend": "STATION"
 }

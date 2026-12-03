@@ -4,11 +4,32 @@
   "family": "charts",
   "grammar": "axes",
   "wave": 3,
-  "status": "planned",
+  "status": "shipped",
   "feasibility": "easy",
   "budget": {
-    "points": 30
+    "nodes": 3,
+    "edges": 0,
+    "accent": 1,
+    "points": 30,
+    "labels": 3
   },
   "reference": "references/type-scatter.md",
-  "example": "examples/scatter.dd.json"
+  "example": "examples/scatter.dd.json",
+  "roles": [
+    "point"
+  ],
+  "directions": [
+    "TB"
+  ],
+  "defaultDirection": "TB",
+  "aliases": [
+    "scatter",
+    "scatter plot",
+    "scatterplot",
+    "xy plot",
+    "correlation chart",
+    "x vs y"
+  ],
+  "useWhen": "Show the relationship between two continuous variables over 5–30 points, one focal.",
+  "legendBackend": "OTHER"
 }

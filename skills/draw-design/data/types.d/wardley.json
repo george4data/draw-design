@@ -4,11 +4,30 @@
   "family": "strategy",
   "grammar": "axes",
   "wave": 3,
-  "status": "planned",
+  "status": "shipped",
   "feasibility": "easy",
   "budget": {
-    "edges": 12
+    "nodes": 9,
+    "edges": 12,
+    "accent": 2,
+    "movements": 2
   },
   "reference": "references/type-wardley.md",
-  "example": "examples/wardley.dd.json"
+  "example": "examples/wardley.dd.json",
+  "roles": [
+    "component"
+  ],
+  "directions": [
+    "TB"
+  ],
+  "defaultDirection": "TB",
+  "aliases": [
+    "wardley",
+    "wardley map",
+    "value chain map",
+    "evolution map",
+    "build vs buy map"
+  ],
+  "useWhen": "Place up to 9 components of a value chain by visibility and evolution to decide what to build, buy or watch.",
+  "legendBackend": "OTHER"
 }

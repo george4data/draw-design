@@ -1,0 +1,36 @@
+{
+  "slug": "git-graph",
+  "name": "Git graph",
+  "family": "time",
+  "grammar": "time",
+  "wave": 3,
+  "status": "shipped",
+  "feasibility": "easy",
+  "budget": {
+    "nodes": 16,
+    "edges": 20,
+    "accent": 2,
+    "lanes": 5,
+    "commits": 16
+  },
+  "reference": "references/type-git-graph.md",
+  "example": "examples/git-graph.dd.json",
+  "roles": [
+    "commit"
+  ],
+  "directions": [
+    "LR"
+  ],
+  "defaultDirection": "LR",
+  "aliases": [
+    "git graph",
+    "git history",
+    "branching model",
+    "branch diagram",
+    "release flow",
+    "hotfix flow",
+    "commit graph"
+  ],
+  "useWhen": "Branches, merges, release cuts and hotfixes over time: 2–5 lanes, 4–16 commits on one column grid.",
+  "legendBackend": "COMMIT"
+}

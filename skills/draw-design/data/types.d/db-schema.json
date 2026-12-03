@@ -4,12 +4,33 @@
   "family": "data",
   "grammar": "layered",
   "wave": 2,
-  "status": "planned",
+  "status": "shipped",
   "feasibility": "easy",
   "budget": {
     "nodes": 5,
-    "edges": 6
+    "edges": 6,
+    "accent": 2,
+    "rows": 8
   },
   "reference": "references/type-db-schema.md",
-  "example": "examples/db-schema.dd.json"
+  "example": "examples/db-schema.dd.json",
+  "roles": [
+    "backend"
+  ],
+  "directions": [
+    "LR"
+  ],
+  "defaultDirection": "LR",
+  "edgeLabelMax": 22,
+  "aliases": [
+    "db schema",
+    "database schema",
+    "tables",
+    "ddl",
+    "physical model",
+    "foreign keys",
+    "postgres schema"
+  ],
+  "useWhen": "Physical tables with SQL types, constraints and column-to-column foreign keys (DDL made legible).",
+  "legendBackend": "TABLE"
 }

@@ -1,0 +1,49 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["bars"],
+  "properties": {
+    "mode": { "type": "string", "enum": ["simple", "grouped", "stacked", "dumbbell"] },
+    "axis": { "type": "string", "minLength": 1, "maxLength": 32 },
+    "unit": { "type": "string", "minLength": 1, "maxLength": 6 },
+    "series": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 3,
+      "items": { "type": "string", "minLength": 1, "maxLength": 24 }
+    },
+    "bars": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 12,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["label"],
+        "properties": {
+          "id": { "$ref": "#/$defs/id" },
+          "label": { "type": "string", "minLength": 1, "maxLength": 20 },
+          "value": { "type": "number" },
+          "values": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 3,
+            "items": { "type": "number" }
+          },
+          "focal": { "type": "boolean" },
+          "focalSeries": { "type": "integer", "minimum": 0, "maximum": 2 }
+        }
+      }
+    },
+    "keys": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "focal": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "other": { "type": "string", "minLength": 1, "maxLength": 40 }
+      }
+    },
+    "order": { "type": "string", "minLength": 1, "maxLength": 60 },
+    "note": { "type": "string", "maxLength": 80 }
+  }
+}

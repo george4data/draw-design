@@ -1,0 +1,17 @@
+{
+  "ddVersion": 1,
+  "type": "nested",
+  "title": "Where Claude finds its guidance",
+  "description": "Five nested scopes from the global ~/.claude folder down to one project; the project inherits every level above it, each of which contributes its own CLAUDE.md.",
+  "size": "doc-wide",
+  "nested": {
+    "levels": [
+      { "id": "global", "label": "~/.claude/ (global)", "file": "CLAUDE.md" },
+      { "id": "vault", "label": "~/vault/ (notes)", "file": "CLAUDE.md" },
+      { "id": "business", "label": "/business", "file": "CLAUDE.md" },
+      { "id": "marketing", "label": "/marketing", "file": "CLAUDE.md" },
+      { "id": "project", "label": "/project", "title": "PROJECT GUIDANCE", "note": "inherits every level above", "focal": true }
+    ],
+    "caption": "Structure is the index: no imports, no configuration."
+  }
+}

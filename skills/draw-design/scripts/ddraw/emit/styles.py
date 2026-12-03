@@ -49,6 +49,7 @@ ALLOWED = {
     "pointerEvents",
     "startSize",
     "swimlaneFillColor",
+    "swimlaneLine",
     "childLayout",
     "perimeter",
     "aspect",
@@ -98,6 +99,42 @@ ALLOWED = {
     "entryDy",
     "entryPerimeter",
     "flowAnimation",
+    # type modules (tables, compartments, partial borders, folders, labels)
+    "top",
+    "left",
+    "right",
+    "bottom",
+    "fixedRows",
+    "rowLines",
+    "columnLines",
+    "resizeLast",
+    "resizeParent",
+    "resizeParentMax",
+    "horizontalStack",
+    "marginTop",
+    "marginBottom",
+    "marginLeft",
+    "marginRight",
+    "autosize",
+    "noLabel",
+    "labelWidth",
+    "tabWidth",
+    "tabHeight",
+    "tabPosition",
+    "dx",
+    "dy",
+    "darkOpacity",
+    "darkOpacity2",
+    "fixDash",
+    "rotatable",
+    "connectable",
+    "sourcePerimeterSpacing",
+    "targetPerimeterSpacing",
+    "textDirection",
+    "anchorPointDirection",
+    "part",
+    "backgroundOutline",
+    "fixedSize",
 }
 BARE = {"text", "ellipse", "rhombus", "line", "edgeLabel"}
 
@@ -283,6 +320,7 @@ def edge_style(
     transit: bool,
     ramp_arrow: int,
     straight: bool = False,
+    overrides: list[tuple[str, str]] | None = None,
 ) -> str:
     sx, sy, tx, ty = ports
     stroke = {
@@ -328,6 +366,14 @@ def edge_style(
     ]
     if kind in ("async", "return") or transit:
         pairs += [("dashed", "1"), ("dashPattern", "4 3" if transit else "5 4")]
+    if overrides:
+        keys = [k for k, _ in pairs]
+        for k, v in overrides:
+            if k in keys:
+                pairs[keys.index(k)] = (k, v)
+            else:
+                pairs.append((k, v))
+                keys.append(k)
     return render("", pairs)
 
 
@@ -336,12 +382,14 @@ def text_style(theme: Theme, role: str, size: int, align: str = "left") -> str:
         "title": theme.font("title"),
         "subtitle": theme.font("sans"),
         "callout": theme.font("callout"),
+        "legend-note": theme.font("callout"),
     }.get(role, theme.font("mono"))
     color = {
         "title": theme.c("ink"),
         "subtitle": theme.c("muted"),
         "callout": theme.c("ink"),
         "legend-title": theme.c("muted"),
+        "legend-note": theme.c("muted"),
     }.get(role, theme.c("soft"))
     pairs: Style = [
         ("html", "1"),
@@ -355,12 +403,26 @@ def text_style(theme: Theme, role: str, size: int, align: str = "left") -> str:
         ("fillColor", "none"),
         ("strokeColor", "none"),
     ]
-    if role == "callout":
+    if role in ("callout", "legend-note"):
         pairs.append(("fontStyle", "2"))
     return render("text", pairs)
 
 
 def legend_swatch(theme: Theme, kind: str, key: str) -> str:
+    if kind == "node" and key.startswith("series-"):
+        colour = theme.series(int(key.split("-", 1)[1]))
+        return render(
+            "",
+            [
+                ("rounded", "1"),
+                ("arcSize", "2"),
+                ("absoluteArcSize", "1"),
+                ("html", "1"),
+                ("fillColor", colour),
+                ("strokeColor", "none"),
+                ("movable", "1"),
+            ],
+        )
     if kind == "node":
         pairs = [(k, "2" if k == "arcSize" else v) for k, v in treatment(theme, key)]
         return render("", [*pairs, ("movable", "1")])

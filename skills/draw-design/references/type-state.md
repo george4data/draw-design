@@ -1,7 +1,7 @@
 # State machine
 
 **Use when** one subject moves between states as events happen (an order, a ticket, a job, a session), and guards or actions matter.
-**Don't use** for decision logic without persistent states (flowchart), or for message order between actors (sequence, planned).
+**Don't use** for decision logic without persistent states (flowchart), or for message order between actors (sequence).
 
 ## Layout grammar
 

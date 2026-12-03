@@ -1,0 +1,45 @@
+{
+  "ddVersion": 1,
+  "type": "sbgn",
+  "size": "doc-wide",
+  "title": "Carotenoid cleavage in the cytosol",
+  "description": "Three carotenoids are cleaved by six reactions into apocarotenals and ionones inside the cytosol; beta-carotene and its cleavage v1 are the focus.",
+  "sbgn": {
+    "compartment": { "id": "cyt", "label": "Cytosol" },
+    "species": [
+      { "id": "bcar", "label": "B-carotene", "sublabel": "bcar", "focal": true },
+      { "id": "bcry", "label": "B-crypto", "sublabel": "bcry" },
+      { "id": "zea", "label": "Zeaxanthin", "sublabel": "zea" },
+      { "id": "b10", "label": "B-10-apo", "sublabel": "b10" },
+      { "id": "ohb10", "label": "OH-B-10", "sublabel": "ohb10" },
+      { "id": "bio", "label": "B-ionone", "sublabel": "bio" },
+      { "id": "ohbio", "label": "OH-B-ionone", "sublabel": "ohbio" }
+    ],
+    "processes": [
+      { "id": "v1", "focal": true },
+      { "id": "v2" },
+      { "id": "v3" },
+      { "id": "v4" },
+      { "id": "v5" },
+      { "id": "v6" }
+    ],
+    "arcs": [
+      { "from": "bcar", "to": "v1", "kind": "consumption" },
+      { "from": "v1", "to": "b10", "kind": "production" },
+      { "from": "v1", "to": "bio", "kind": "production" },
+      { "from": "b10", "to": "v2", "kind": "consumption" },
+      { "from": "v2", "to": "bio", "kind": "production" },
+      { "from": "bcry", "to": "v3", "kind": "consumption" },
+      { "from": "v3", "to": "b10", "kind": "production" },
+      { "from": "v3", "to": "ohbio", "kind": "production" },
+      { "from": "bcry", "to": "v4", "kind": "consumption" },
+      { "from": "v4", "to": "bio", "kind": "production" },
+      { "from": "v4", "to": "ohb10", "kind": "production" },
+      { "from": "ohb10", "to": "v5", "kind": "consumption" },
+      { "from": "v5", "to": "ohbio", "kind": "production" },
+      { "from": "zea", "to": "v6", "kind": "consumption" },
+      { "from": "v6", "to": "ohb10", "kind": "production" },
+      { "from": "v6", "to": "ohbio", "kind": "production" }
+    ]
+  }
+}

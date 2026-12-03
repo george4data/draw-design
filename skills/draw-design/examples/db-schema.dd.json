@@ -1,0 +1,207 @@
+{
+  "ddVersion": 1,
+  "type": "db-schema",
+  "title": "Orders schema",
+  "description": "Orders reference customers; order items cascade-delete with their order and restrict product deletes; billing invoices reference orders.",
+  "size": "doc-wide",
+  "dbSchema": {
+    "tables": [
+      {
+        "id": "customers",
+        "name": "public.customers",
+        "columns": [
+          {
+            "name": "id",
+            "type": "uuid",
+            "constraints": [
+              "PK"
+            ]
+          },
+          {
+            "name": "email",
+            "type": "text",
+            "constraints": [
+              "UQ",
+              "NN"
+            ]
+          },
+          {
+            "name": "created_at",
+            "type": "timestamptz",
+            "constraints": [
+              "NN"
+            ]
+          }
+        ],
+        "place": {
+          "rank": 0
+        }
+      },
+      {
+        "id": "orders",
+        "name": "public.orders",
+        "columns": [
+          {
+            "name": "id",
+            "type": "uuid",
+            "constraints": [
+              "PK"
+            ]
+          },
+          {
+            "name": "customer_id",
+            "type": "uuid",
+            "constraints": [
+              "NN"
+            ]
+          },
+          {
+            "name": "status",
+            "type": "text",
+            "constraints": [
+              "NN"
+            ]
+          },
+          {
+            "name": "total",
+            "type": "numeric(12,2)",
+            "constraints": [
+              "NN"
+            ]
+          }
+        ],
+        "indexes": [
+          "idx_orders_customer_id"
+        ],
+        "place": {
+          "rank": 1,
+          "order": 0
+        }
+      },
+      {
+        "id": "products",
+        "name": "public.products",
+        "columns": [
+          {
+            "name": "id",
+            "type": "uuid",
+            "constraints": [
+              "PK"
+            ]
+          },
+          {
+            "name": "sku",
+            "type": "text",
+            "constraints": [
+              "UQ",
+              "NN"
+            ]
+          },
+          {
+            "name": "price",
+            "type": "numeric(12,2)",
+            "constraints": [
+              "NN"
+            ]
+          }
+        ],
+        "more": 3,
+        "place": {
+          "rank": 2,
+          "order": 0
+        }
+      },
+      {
+        "id": "order-items",
+        "name": "public.order_items",
+        "columns": [
+          {
+            "name": "id",
+            "type": "uuid",
+            "constraints": [
+              "PK"
+            ]
+          },
+          {
+            "name": "order_id",
+            "type": "uuid",
+            "constraints": [
+              "NN"
+            ]
+          },
+          {
+            "name": "product_id",
+            "type": "uuid",
+            "constraints": [
+              "NN"
+            ]
+          },
+          {
+            "name": "qty",
+            "type": "integer",
+            "constraints": [
+              "NN"
+            ]
+          }
+        ],
+        "place": {
+          "rank": 1,
+          "order": 1
+        }
+      },
+      {
+        "id": "invoices",
+        "name": "billing.invoices",
+        "columns": [
+          {
+            "name": "id",
+            "type": "uuid",
+            "constraints": [
+              "PK"
+            ]
+          },
+          {
+            "name": "order_id",
+            "type": "uuid",
+            "constraints": [
+              "NN"
+            ]
+          },
+          {
+            "name": "issued_at",
+            "type": "timestamptz",
+            "constraints": [
+              "NN"
+            ]
+          }
+        ],
+        "place": {
+          "rank": 2,
+          "order": 1
+        }
+      }
+    ],
+    "foreignKeys": [
+      {
+        "from": "orders.customer_id",
+        "to": "customers.id",
+        "onDelete": "restrict"
+      },
+      {
+        "from": "order-items.order_id",
+        "to": "orders.id",
+        "onDelete": "cascade"
+      },
+      {
+        "from": "order-items.product_id",
+        "to": "products.id",
+        "onDelete": "restrict"
+      },
+      {
+        "from": "invoices.order_id",
+        "to": "orders.id",
+        "onDelete": "restrict"
+      }
+    ]
+  }
+}

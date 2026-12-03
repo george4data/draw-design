@@ -1,0 +1,46 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["rows", "cols", "values"],
+  "properties": {
+    "rows": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 10,
+      "items": { "type": "string", "minLength": 1, "maxLength": 20 }
+    },
+    "cols": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 10,
+      "items": { "type": "string", "minLength": 1, "maxLength": 12 }
+    },
+    "rowAxis": { "type": "string", "minLength": 1, "maxLength": 24 },
+    "colAxis": { "type": "string", "minLength": 1, "maxLength": 24 },
+    "values": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 10,
+      "items": {
+        "type": "array",
+        "minItems": 2,
+        "maxItems": 10,
+        "items": { "type": "number", "minimum": 0 }
+      }
+    },
+    "unit": { "type": "string", "minLength": 1, "maxLength": 6 },
+    "showValues": { "type": "boolean" },
+    "focal": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["row", "col"],
+      "properties": {
+        "row": { "type": "string", "minLength": 1, "maxLength": 20 },
+        "col": { "type": "string", "minLength": 1, "maxLength": 12 },
+        "label": { "type": "string", "minLength": 1, "maxLength": 14 },
+        "key": { "type": "string", "minLength": 1, "maxLength": 60 }
+      }
+    },
+    "note": { "type": "string", "maxLength": 80 }
+  }
+}

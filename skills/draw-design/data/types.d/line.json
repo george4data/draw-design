@@ -4,11 +4,32 @@
   "family": "charts",
   "grammar": "axes",
   "wave": 3,
-  "status": "planned",
+  "status": "shipped",
   "feasibility": "medium",
   "budget": {
-    "series": 5
+    "nodes": 5,
+    "edges": 0,
+    "accent": 1,
+    "series": 5,
+    "points": 12
   },
   "reference": "references/type-line.md",
-  "example": "examples/line.dd.json"
+  "example": "examples/line.dd.json",
+  "roles": [
+    "series"
+  ],
+  "directions": [
+    "TB"
+  ],
+  "defaultDirection": "TB",
+  "aliases": [
+    "line",
+    "line chart",
+    "trend chart",
+    "time series",
+    "signups over time",
+    "multi-series line"
+  ],
+  "useWhen": "Show a trend across 4–12 ordered points (time or sequence), up to 5 series with one focal.",
+  "legendBackend": "OTHER"
 }

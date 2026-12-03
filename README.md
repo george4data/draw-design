@@ -25,7 +25,7 @@ PNG, SVG and PDF exports go through the draw.io Desktop command line.
 
 | Capability | Command |
 |---|---|
-| 8 diagram types: architecture, flowchart, sequence, swimlane, state machine, tree, org chart, layer stack | `ddraw build spec.dd.json` |
+| 54 diagram types. Structure: architecture, architecture delta, high-level stack, IT current state, DP integration, deployment, dependency, nested, layers, tree, org chart. Process: flowchart, sequence, swimlane, state, process, data flow, steps, service blueprint, journey, story map, event modeling, procedure chart, loop, SBGN. Data: ER, UML class, database schema, medallion, requirement traceability, DP security matrix, packet structure. Time: timeline, Gantt, kanban, git graph, schedule network. Charts: bar, line, scatter, waterfall, heatmap, treemap, unit grid, polar, radar, Sankey. Strategy: quadrant, pyramid/funnel, Venn, fishbone, Wardley. Spatial: exploded, axonometric plan | `ddraw build spec.dd.json` |
 | Official AWS, Google Cloud, Azure and Kubernetes icons (about 2,000, verified to render in draw.io, offline), in vendor colours or monochrome | `ddraw icons search "sqs queue" --platform aws`, then `"icon": "aws4:sqs"` |
 | Validated spec with JSON-pointer errors and "did you mean" fixes | `ddraw validate`, `ddraw new <type>` |
 | Editorial lint of any draw.io file (structure, 4px grid, budgets, connector rules, palette, fonts, legend, unsafe links) | `ddraw lint file.drawio` |

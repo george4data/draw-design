@@ -4,11 +4,31 @@
   "family": "charts",
   "grammar": "radial",
   "wave": 3,
-  "status": "planned",
+  "status": "shipped",
   "feasibility": "easy",
   "budget": {
+    "nodes": 8,
+    "edges": 0,
+    "accent": 1,
     "categories": 8
   },
   "reference": "references/type-polar.md",
-  "example": "examples/polar.dd.json"
+  "example": "examples/polar.dd.json",
+  "roles": [
+    "category"
+  ],
+  "directions": [
+    "LR"
+  ],
+  "defaultDirection": "LR",
+  "aliases": [
+    "polar",
+    "polar chart",
+    "radial lollipop",
+    "clock chart",
+    "cyclic profile",
+    "24-hour profile"
+  ],
+  "useWhen": "One series over 4–8 categories whose clockwise order means something (hours, months, phases).",
+  "legendBackend": "CATEGORY"
 }

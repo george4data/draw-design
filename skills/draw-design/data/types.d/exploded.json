@@ -4,11 +4,32 @@
   "family": "spatial",
   "grammar": "projection",
   "wave": 4,
-  "status": "planned",
+  "status": "shipped",
   "feasibility": "hard",
   "budget": {
+    "nodes": 5,
+    "edges": 0,
+    "accent": 1,
     "parts": 5
   },
   "reference": "references/type-exploded.md",
-  "example": "examples/exploded.dd.json"
+  "example": "examples/exploded.dd.json",
+  "roles": [
+    "part"
+  ],
+  "directions": [
+    "TB"
+  ],
+  "defaultDirection": "TB",
+  "aliases": [
+    "exploded",
+    "exploded view",
+    "exploded axonometric",
+    "teardown",
+    "assembly",
+    "isometric stack",
+    "unboxing"
+  ],
+  "useWhen": "Two to five physical parts of one object pulled apart along one axis and labelled: a teardown, an assembly order, a stack seen as parts.",
+  "legendBackend": "PART"
 }

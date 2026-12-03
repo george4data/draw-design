@@ -1,0 +1,32 @@
+{
+  "ddVersion": 1,
+  "type": "dependency",
+  "title": "Monorepo package dependencies",
+  "description": "Two apps depend on the api service and the ui-kit package; four packages converge on shared-types, which closes a cycle through utils.",
+  "size": "doc-wide",
+  "nodes": [
+    { "id": "web", "label": "web", "sublabel": "apps/web", "tag": "APP" },
+    { "id": "admin", "label": "admin", "sublabel": "apps/admin", "tag": "APP" },
+    { "id": "api", "label": "api", "sublabel": "services/api", "tag": "SVC" },
+    { "id": "ui-kit", "label": "ui-kit", "sublabel": "packages/ui-kit", "tag": "PKG" },
+    { "id": "shared-types", "label": "shared-types", "sublabel": "packages/shared-types", "tag": "PKG", "place": { "rank": 2 } },
+    { "id": "db", "label": "db", "sublabel": "services/db", "tag": "SVC" },
+    { "id": "tokens", "label": "tokens", "sublabel": "packages/tokens", "tag": "PKG", "place": { "rank": 3 } },
+    { "id": "utils", "label": "utils", "sublabel": "packages/utils", "tag": "PKG" },
+    { "id": "zod", "label": "zod", "sublabel": "v3.23 · npm", "tag": "EXT", "role": "external" }
+  ],
+  "edges": [
+    { "from": "web", "to": "api" },
+    { "from": "web", "to": "ui-kit" },
+    { "from": "admin", "to": "api" },
+    { "from": "admin", "to": "ui-kit" },
+    { "from": "api", "to": "shared-types" },
+    { "from": "api", "to": "db" },
+    { "from": "ui-kit", "to": "shared-types" },
+    { "from": "ui-kit", "to": "tokens" },
+    { "from": "db", "to": "shared-types" },
+    { "from": "shared-types", "to": "utils" },
+    { "from": "shared-types", "to": "zod" },
+    { "from": "utils", "to": "shared-types", "kind": "accent" }
+  ]
+}

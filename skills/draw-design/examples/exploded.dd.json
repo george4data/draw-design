@@ -1,0 +1,19 @@
+{
+  "ddVersion": 1,
+  "type": "exploded",
+  "title": "Inside the phone",
+  "description": "An exploded teardown of a phone: the housing at the bottom, the logic board and battery side by side on one level, and the display on top. The logic board is the focal part.",
+  "exploded": {
+    "parts": [
+      { "id": "housing", "label": "Housing", "sublabel": "aluminium frame", "rect": [0, 0, 140, 280], "r": 24, "t": 20, "kind": "housing" },
+      { "id": "board", "label": "Logic board", "sublabel": "soc, modem, nand", "rect": [8, 8, 132, 112], "r": 4, "t": 4, "level": 1, "focal": true,
+        "insets": [{ "rect": [24, 24, 72, 72], "r": 4 }, { "rect": [84, 28, 116, 60], "r": 2 }] },
+      { "id": "battery", "label": "Battery", "sublabel": "3,349 mah li-ion", "rect": [10, 136, 130, 268], "r": 6, "t": 8, "level": 1 },
+      { "id": "display", "label": "Display", "sublabel": "6.1 in oled", "rect": [0, 0, 140, 280], "r": 24, "t": 6,
+        "insets": [{ "rect": [6, 6, 134, 274], "r": 20 }] }
+    ],
+    "spread": "wide",
+    "focalKey": "Focal part",
+    "note": "The board and battery share a level: they sit side by side in the housing."
+  }
+}

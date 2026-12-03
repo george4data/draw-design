@@ -1,0 +1,101 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "entities"
+  ],
+  "properties": {
+    "entities": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "name"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/id"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 32
+          },
+          "root": {
+            "type": "boolean"
+          },
+          "join": {
+            "type": "boolean"
+          },
+          "fields": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "name"
+              ],
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 32
+                },
+                "type": {
+                  "type": "string",
+                  "maxLength": 24
+                },
+                "key": {
+                  "enum": [
+                    "pk",
+                    "fk",
+                    "pk+fk"
+                  ]
+                }
+              }
+            }
+          },
+          "place": {
+            "$ref": "#/$defs/place"
+          }
+        }
+      }
+    },
+    "relations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "from",
+          "to"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/id"
+          },
+          "from": {
+            "$ref": "#/$defs/id"
+          },
+          "to": {
+            "$ref": "#/$defs/id"
+          },
+          "label": {
+            "type": "string",
+            "maxLength": 14
+          },
+          "cardinality": {
+            "type": "string",
+            "pattern": "^(1|0\\.\\.1|N|M|\\*|0\\.\\.N|0\\.\\.\\*|1\\.\\.N|1\\.\\.\\*):(1|0\\.\\.1|N|M|\\*|0\\.\\.N|0\\.\\.\\*|1\\.\\.N|1\\.\\.\\*)$"
+          },
+          "showCardinality": {
+            "type": "boolean"
+          }
+        }
+      }
+    }
+  }
+}

@@ -70,6 +70,8 @@ def sev(ctx: Context, severity: str = "error") -> str:
 def _is_node(page: DrawPage, c: Cell) -> bool:
     if not c.vertex or c.abs_box is None or c.id == "frame":
         return False
+    if c.attrs.get("dd-deco") == "1":
+        return False  # type-module decoration (marks, axes, chips, rows)
     if c.role:
         return c.role not in NON_NODE_ROLES
     # Foreign files: anything box-like that is not text, a container, a line or an edge label.
@@ -88,7 +90,8 @@ def _nodes(page: DrawPage) -> list[Cell]:
 
 
 def _edges(page: DrawPage) -> list[Cell]:
-    return [c for c in page.cells.values() if c.edge]
+    # Decoration polylines (dd-deco edges: chart series, curves) are marks, not connectors.
+    return [c for c in page.cells.values() if c.edge and c.attrs.get("dd-deco") != "1"]
 
 
 # ---------------------------------------------------------------- structure
@@ -185,7 +188,7 @@ def s007(page: DrawPage, ctx: Context) -> list[Finding]:
 def g001(page: DrawPage, ctx: Context) -> list[Finding]:
     out = []
     for c in page.cells.values():
-        if not c.vertex or c.abs_box is None or c.id == "frame":
+        if not c.vertex or c.abs_box is None or c.id == "frame" or c.attrs.get("dd-mark") == "1":
             continue
         b = c.abs_box
         bad = [
@@ -609,7 +612,10 @@ def l001(page: DrawPage, ctx: Context) -> list[Finding]:
         return []
     treatments = {c.attrs.get("dd-treatment", "") for c in _nodes(page)} - {""}
     kinds = {c.attrs.get("dd-kind", "") for c in _edges(page)} - {""}
-    present = {c.attrs.get("dd-legend-key", "") for c in page.cells.values() if c.attrs.get("dd-legend-key")}
+    # Legend keys (ADR 0015): a treatment or edge kind covers it; any other key (series-<n>, or a
+    # type's custom mark key such as `curve` or `critical`) describes the type's own marks.
+    known = set(LEGEND_ORDER_NODES) | set(LEGEND_ORDER_EDGES)
+    present = {c.attrs.get("dd-legend-key", "") for c in page.cells.values()} & known
     node_keys = [t for t in LEGEND_ORDER_NODES if t in treatments]
     edge_keys = [k for k in LEGEND_ORDER_EDGES if k in kinds]
     if len(node_keys) <= 1 and len(edge_keys) <= 1:
@@ -725,6 +731,19 @@ def i007(page: DrawPage, ctx: Context) -> list[Finding]:
     ]
 
 
+def type_rules(page: DrawPage, ctx: Context) -> list[Finding]:
+    """LR-Y-<slug>-NNN rules owned by the type module (`layout/types/<slug>.py: lint`)."""
+    if not ctx.compiled or ctx.dtype not in registry.types():
+        return []
+    from ddraw.layout.types import hook
+
+    rule = hook(ctx.dtype, "lint")
+    if not callable(rule):
+        return []
+    found: list[Finding] = rule(page, ctx)
+    return found
+
+
 RULES: list[Rule] = [
     s001,
     s002,
@@ -752,4 +771,5 @@ RULES: list[Rule] = [
     i001,
     i002,
     i007,
+    type_rules,
 ]

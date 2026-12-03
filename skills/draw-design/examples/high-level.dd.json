@@ -1,0 +1,157 @@
+{
+  "ddVersion": 1,
+  "type": "high-level",
+  "title": "Statistics data stack",
+  "description": "Census and business sources feed NiFi into a MinIO lake on Kubernetes; Trino and notebooks model the data, Superset publishes it, Airflow orchestrates and Keycloak secures every component.",
+  "eyebrow": "High-level · on Kubernetes",
+  "size": "doc-wide",
+  "highLevel": {
+    "phases": [
+      {
+        "label": "Data sources"
+      },
+      {
+        "label": "Ingestion"
+      },
+      {
+        "label": "Storage"
+      },
+      {
+        "label": "Analysis"
+      },
+      {
+        "label": "Visualization"
+      }
+    ],
+    "concerns": [
+      {
+        "label": "Orchestration"
+      },
+      {
+        "label": "Security",
+        "tint": "rust"
+      }
+    ],
+    "sources": [
+      {
+        "id": "web",
+        "label": "Web forms",
+        "sublabel": "census · survey",
+        "tag": "EXT"
+      },
+      {
+        "id": "sftp",
+        "label": "SFTP drop",
+        "sublabel": "business returns",
+        "tag": "EXT"
+      },
+      {
+        "id": "db",
+        "label": "DB connection",
+        "sublabel": "CDC · SQL",
+        "tag": "EXT"
+      }
+    ],
+    "cluster": "Kubernetes",
+    "bar": {
+      "id": "airflow",
+      "label": "Orchestration / workflow automation",
+      "sublabel": "Apache Airflow"
+    },
+    "nodes": [
+      {
+        "id": "nifi",
+        "label": "Apache NiFi",
+        "sublabel": "collect · route",
+        "phase": "Ingestion",
+        "tag": "COLL"
+      },
+      {
+        "id": "trino",
+        "label": "Trino",
+        "sublabel": "SQL · virtualization",
+        "phase": "Storage",
+        "tag": "VIRT"
+      },
+      {
+        "id": "minio",
+        "label": "MinIO / S3",
+        "sublabel": "object store",
+        "phase": "Storage",
+        "tag": "STORE",
+        "focal": true
+      },
+      {
+        "id": "notebooks",
+        "label": "Data modeling",
+        "sublabel": "notebooks · Python",
+        "phase": "Analysis",
+        "tag": "ANLZ"
+      },
+      {
+        "id": "superset",
+        "label": "Dashboards",
+        "sublabel": "Superset · reports",
+        "phase": "Visualization",
+        "tag": "DASH"
+      }
+    ],
+    "crosscuts": [
+      {
+        "id": "identity",
+        "label": "Identity manager",
+        "sublabel": "Keycloak · LDAP · OIDC",
+        "tint": "rust"
+      }
+    ],
+    "connections": [
+      {
+        "from": "web",
+        "to": "nifi",
+        "label": "HTTPS"
+      },
+      {
+        "from": "sftp",
+        "to": "nifi",
+        "label": "SFTP"
+      },
+      {
+        "from": "db",
+        "to": "nifi",
+        "label": "JDBC"
+      },
+      {
+        "from": "nifi",
+        "to": "minio",
+        "label": "WRITE"
+      },
+      {
+        "from": "trino",
+        "to": "minio",
+        "style": "query"
+      },
+      {
+        "from": "minio",
+        "to": "notebooks",
+        "label": "READ"
+      },
+      {
+        "from": "notebooks",
+        "to": "superset",
+        "label": "SQL"
+      },
+      {
+        "from": "airflow",
+        "to": "nifi"
+      },
+      {
+        "from": "airflow",
+        "to": "trino"
+      },
+      {
+        "from": "airflow",
+        "to": "notebooks"
+      }
+    ]
+  }
+}

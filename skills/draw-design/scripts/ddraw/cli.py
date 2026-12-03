@@ -110,6 +110,11 @@ def cmd_types(a: argparse.Namespace) -> int:
 
 def cmd_schema(a: argparse.Namespace) -> int:
     path = SCHEMAS_DIR / f"{a.which}.schema.json"
+    if a.which == "spec":
+        from ddraw.spec.validate import spec_schema
+
+        print(json.dumps(spec_schema(), indent=2, ensure_ascii=False))
+        return EXIT_OK
     if not path.is_file():
         _err(f"no schema {a.which!r}")
         return EXIT_USAGE

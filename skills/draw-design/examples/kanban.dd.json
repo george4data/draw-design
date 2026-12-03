@@ -1,0 +1,49 @@
+{
+  "ddVersion": 1,
+  "type": "kanban",
+  "title": "Platform team board",
+  "description": "Eleven cards across backlog, in progress, review and done, with two more folded into the backlog count. In progress holds four cards against a limit of three, and the Postgres 16 upgrade is blocked.",
+  "size": "doc-wide",
+  "kanban": {
+    "columns": [
+      {
+        "id": "backlog",
+        "label": "Backlog",
+        "more": 2,
+        "cards": [
+          { "id": "ava-201", "title": "API rate limiting", "ticket": "AVA-201", "owner": "priya" },
+          { "id": "ava-205", "title": "Terraform module cleanup", "ticket": "AVA-205", "owner": "leo" },
+          { "id": "ava-209", "title": "Onboarding docs refresh", "ticket": "AVA-209", "owner": "maya" }
+        ]
+      },
+      {
+        "id": "doing",
+        "label": "In progress",
+        "limit": 3,
+        "cards": [
+          { "id": "ava-118", "title": "Postgres 16 upgrade", "ticket": "AVA-118", "owner": "sam", "state": "blocked" },
+          { "id": "ava-142", "title": "K8s node pool migration", "ticket": "AVA-142", "owner": "priya" },
+          { "id": "ava-150", "title": "Auth token rotation", "ticket": "AVA-150", "owner": "leo" },
+          { "id": "ava-161", "title": "Observability dashboards", "ticket": "AVA-161", "owner": "dara" }
+        ]
+      },
+      {
+        "id": "review",
+        "label": "Review",
+        "limit": 3,
+        "cards": [
+          { "id": "ava-176", "title": "Feature flag cleanup", "ticket": "AVA-176", "owner": "nadia" },
+          { "id": "ava-183", "title": "Vendor SSO integration", "ticket": "AVA-183", "owner": "sam", "state": "waiting" }
+        ]
+      },
+      {
+        "id": "done",
+        "label": "Done",
+        "cards": [
+          { "id": "ava-090", "title": "Log retention policy", "ticket": "AVA-090", "owner": "leo", "state": "done" },
+          { "id": "ava-097", "title": "CI cache warmup", "ticket": "AVA-097", "owner": "maya", "state": "done" }
+        ]
+      }
+    ]
+  }
+}

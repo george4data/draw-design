@@ -4,11 +4,32 @@
   "family": "strategy",
   "grammar": "radial",
   "wave": 2,
-  "status": "planned",
+  "status": "shipped",
   "feasibility": "easy",
   "budget": {
+    "nodes": 7,
+    "edges": 0,
+    "accent": 1,
     "circles": 3
   },
   "reference": "references/type-venn.md",
-  "example": "examples/venn.dd.json"
+  "example": "examples/venn.dd.json",
+  "roles": [
+    "set",
+    "intersection"
+  ],
+  "directions": [
+    "TB"
+  ],
+  "defaultDirection": "TB",
+  "aliases": [
+    "venn",
+    "venn diagram",
+    "set overlap",
+    "intersection",
+    "sweet spot",
+    "ikigai"
+  ],
+  "useWhen": "Two or three overlapping sets where one intersection (the sweet spot) is the claim.",
+  "legendBackend": "SET"
 }

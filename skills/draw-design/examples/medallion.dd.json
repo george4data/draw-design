@@ -1,0 +1,58 @@
+{
+  "ddVersion": 1,
+  "type": "medallion",
+  "size": "doc-wide",
+  "title": "Five-tier e-commerce analytics storage",
+  "description": "Clickstream events and order records move from raw storage through anonymized, staging and aggregated tiers before lifecycle archiving; the aggregated marts are the tier analysts query.",
+  "medallion": {
+    "tiers": [
+      {
+        "id": "raw",
+        "name": "Raw",
+        "bucket": "raw-commerce",
+        "fields": { "tool": "NiFi ingest", "format": "JSON · Parquet", "writer": "Data Engineer" },
+        "example": ["clickstream events", "order records"]
+      },
+      {
+        "id": "anon",
+        "name": "Anonymized",
+        "bucket": "anon-commerce",
+        "fields": { "tool": "Trino SQL", "format": "Iceberg · partitioned", "writer": "Data Engineer" },
+        "example": ["session pseudonyms", "masked customer IDs"]
+      },
+      {
+        "id": "staging",
+        "name": "Staging",
+        "bucket": "staging-commerce",
+        "fields": { "tool": "Trino · notebooks", "format": "Iceberg · cleaned", "writer": "Data Scientist" },
+        "example": ["joined order facts", "validated event rows"]
+      },
+      {
+        "id": "marts",
+        "name": "Aggregated",
+        "bucket": "analytics-marts",
+        "focal": true,
+        "fields": { "tool": "Trino INSERT", "format": "Iceberg · metrics", "writer": "Data Scientist" },
+        "example": ["daily conversion rate", "revenue by channel"]
+      },
+      {
+        "id": "archive",
+        "name": "Archive",
+        "bucket": "archive-commerce",
+        "fields": { "tool": "Object storage lifecycle", "format": "Cold tier · immutable", "writer": "Data Engineer" },
+        "example": ["retained clickstream", "closed order snapshots"]
+      }
+    ],
+    "exampleLabel": "E-commerce example",
+    "promotions": [
+      { "from": "raw", "to": "anon", "label": "MASK IDS" },
+      { "from": "anon", "to": "staging", "label": "CLEAN + JOIN" },
+      { "from": "staging", "to": "marts", "label": "AGGREGATE" },
+      { "from": "marts", "to": "archive", "label": "LIFECYCLE", "style": "lifecycle" }
+    ],
+    "paths": [
+      { "tag": "SQL path", "title": "Trino INSERT INTO … SELECT", "sub": "filter · join · aggregate — repeatable transforms" },
+      { "tag": "Notebook path", "title": "Python notebooks on object storage", "sub": "explore · validate · model — interactive analysis" }
+    ]
+  }
+}

@@ -4,12 +4,33 @@
   "family": "process",
   "grammar": "lanes",
   "wave": 3,
-  "status": "planned",
+  "status": "shipped",
   "feasibility": "easy",
   "budget": {
+    "nodes": 12,
+    "edges": 14,
+    "accent": 2,
     "lanes": 4,
     "steps": 6
   },
   "reference": "references/type-data-flow.md",
-  "example": "examples/data-flow.dd.json"
+  "example": "examples/data-flow.dd.json",
+  "roles": [
+    "step"
+  ],
+  "directions": [
+    "LR"
+  ],
+  "defaultDirection": "LR",
+  "aliases": [
+    "data flow",
+    "data pipeline",
+    "pipeline by role",
+    "role-scoped pipeline",
+    "data platform flow",
+    "who touches the data",
+    "payload flow"
+  ],
+  "useWhen": "A data pipeline across up to 4 roles where each step's typed payload in and out and the one focal cross-role handoff are the story.",
+  "legendBackend": "TASK"
 }

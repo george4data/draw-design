@@ -4,11 +4,32 @@
   "family": "time",
   "grammar": "time",
   "wave": 2,
-  "status": "planned",
+  "status": "shipped",
   "feasibility": "easy",
   "budget": {
-    "tasks": 12
+    "nodes": 12,
+    "edges": 0,
+    "accent": 1,
+    "tasks": 12,
+    "zones": 4
   },
   "reference": "references/type-gantt.md",
-  "example": "examples/gantt.dd.json"
+  "example": "examples/gantt.dd.json",
+  "roles": [
+    "task"
+  ],
+  "directions": [
+    "LR"
+  ],
+  "defaultDirection": "LR",
+  "aliases": [
+    "gantt",
+    "gantt chart",
+    "project plan",
+    "roadmap",
+    "schedule",
+    "delivery plan"
+  ],
+  "useWhen": "A project plan of up to 12 dated tasks in phases, where overlap and sequencing are the story.",
+  "legendBackend": "TASK"
 }

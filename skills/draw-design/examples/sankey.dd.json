@@ -1,0 +1,37 @@
+{
+  "ddVersion": 1,
+  "type": "sankey",
+  "size": "doc-wide",
+  "title": "Where a month of CI compute goes",
+  "description": "12,000 CI minutes split across unit, end-to-end, build and lint stages and merge into passed, failed and flaked outcomes; the flaky-rerun path from unit and end-to-end tests is the one accent.",
+  "sankey": {
+    "columns": ["Budget", "Test stage", "Outcome"],
+    "unit": "min",
+    "nodes": [
+      { "id": "ci", "label": "CI minutes", "column": 0 },
+      { "id": "unit", "label": "Unit tests", "column": 1 },
+      { "id": "e2e", "label": "E2E", "column": 1 },
+      { "id": "build", "label": "Build", "column": 1 },
+      { "id": "lint", "label": "Lint", "column": 1 },
+      { "id": "flaked", "label": "Flaked", "column": 2 },
+      { "id": "passed", "label": "Passed", "column": 2 },
+      { "id": "failed", "label": "Failed", "column": 2 }
+    ],
+    "flows": [
+      { "from": "ci", "to": "unit", "value": 5200 },
+      { "from": "ci", "to": "e2e", "value": 4000 },
+      { "from": "ci", "to": "build", "value": 2000 },
+      { "from": "ci", "to": "lint", "value": 800 },
+      { "from": "unit", "to": "flaked", "value": 800, "focal": true },
+      { "from": "unit", "to": "passed", "value": 4400 },
+      { "from": "e2e", "to": "flaked", "value": 200, "focal": true },
+      { "from": "e2e", "to": "passed", "value": 3800 },
+      { "from": "build", "to": "passed", "value": 800 },
+      { "from": "build", "to": "failed", "value": 1200 },
+      { "from": "lint", "to": "passed", "value": 400 },
+      { "from": "lint", "to": "failed", "value": 400 }
+    ],
+    "keys": { "flow": "Flow · stage routing", "focal": "Flaked path · reruns", "node": "Node · stage total" },
+    "note": "Two accent ribbons: flaky reruns burn ~8% of the monthly CI budget."
+  }
+}

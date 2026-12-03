@@ -1,0 +1,32 @@
+{
+  "ddVersion": 1,
+  "type": "uml-class",
+  "title": "Payment object model",
+  "description": "PaymentService depends on the PaymentMethod interface, which Card and BankTransfer realize; an Order owns its lines and references one Customer.",
+  "size": "doc-wide",
+  "umlClass": {
+    "classes": [
+      { "id": "service", "name": "PaymentService", "operations": ["+ charge(order: Order): Receipt"] },
+      {
+        "id": "method",
+        "name": "PaymentMethod",
+        "stereotype": "interface",
+        "focal": true,
+        "operations": ["+ authorize(amount: Money): AuthResult", "+ capture(ref: String): void"]
+      },
+      { "id": "card", "name": "Card", "attributes": ["- number: String", "- expiry: Date"] },
+      { "id": "transfer", "name": "BankTransfer", "attributes": ["- iban: String", "- holder: String"] },
+      { "id": "order", "name": "Order", "attributes": ["- id: String", "- placedAt: Date", "- total: Money"] },
+      { "id": "line", "name": "OrderLine", "attributes": ["- sku: String", "- qty: Int"] },
+      { "id": "customer", "name": "Customer", "attributes": ["- id: String", "- email: String"] }
+    ],
+    "relations": [
+      { "from": "service", "to": "method", "kind": "dependency", "label": "uses" },
+      { "from": "card", "to": "method", "kind": "realization" },
+      { "from": "transfer", "to": "method", "kind": "realization" },
+      { "from": "order", "to": "line", "kind": "composition", "multiplicity": "1:1..*" },
+      { "from": "order", "to": "customer", "kind": "association", "multiplicity": "0..*:1" },
+      { "from": "service", "to": "order", "kind": "dependency", "label": "charges" }
+    ]
+  }
+}

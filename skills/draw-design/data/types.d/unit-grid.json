@@ -4,9 +4,31 @@
   "family": "charts",
   "grammar": "grid",
   "wave": 3,
-  "status": "planned",
+  "status": "shipped",
   "feasibility": "easy",
-  "budget": {},
+  "budget": {
+    "nodes": 100,
+    "edges": 0,
+    "accent": 1
+  },
   "reference": "references/type-unit-grid.md",
-  "example": "examples/unit-grid.dd.json"
+  "example": "examples/unit-grid.dd.json",
+  "roles": [
+    "unit"
+  ],
+  "directions": [
+    "LR"
+  ],
+  "defaultDirection": "LR",
+  "aliases": [
+    "unit grid",
+    "waffle chart",
+    "waffle",
+    "100 squares",
+    "percent of 100",
+    "unit chart",
+    "dot grid of 100"
+  ],
+  "useWhen": "One bounded whole as 100 equal units (completion, capacity, a checklist), where the exact count out of 100 is the story.",
+  "legendBackend": "UNIT"
 }

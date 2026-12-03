@@ -5,6 +5,14 @@
   centres; cost = length + bend penalty + crossing penalty, with collinear overlap
   with already-routed edges and transit through non-endpoint boxes forbidden.
 * Labels: placed on the longest segment through open canvas, 8px off the stroke.
+
+Public API for type modules (stable; everything with a leading underscore is private):
+
+    route(edges, nodes, frame, direction, ramp, mode)   ports, paths and labels for all edges
+    route_one(pe, nodes, boxes, frame, routed)          one path between assigned ports, or None
+    place_labels(edges, nodes, ramp)                    labels on paths a module drew itself
+    seg_hits_box(x1, y1, x2, y2, box), overlaps(seg, x1, y1, x2, y2)   geometry predicates
+    path_length(path), Seg, NORMAL, CLEAR, LABEL_GAP, LABEL_H, KIND_RANK
 """
 
 from __future__ import annotations
@@ -139,13 +147,13 @@ def _coords(boxes: list[Box], extra_x: list[float], extra_y: list[float], frame:
     return Grid(xs, ys)
 
 
-def _seg_hits_box(x1: float, y1: float, x2: float, y2: float, b: Box) -> bool:
+def seg_hits_box(x1: float, y1: float, x2: float, y2: float, b: Box) -> bool:
     lo_x, hi_x = min(x1, x2), max(x1, x2)
     lo_y, hi_y = min(y1, y2), max(y1, y2)
     return lo_x < b.right and hi_x > b.x and lo_y < b.bottom and hi_y > b.y
 
 
-def _overlaps(s: Seg, x1: float, y1: float, x2: float, y2: float) -> bool:
+def overlaps(s: Seg, x1: float, y1: float, x2: float, y2: float) -> bool:
     if y1 == y2 and s.horizontal and abs(s.y1 - y1) < PARALLEL:
         return min(max(s.x1, s.x2), max(x1, x2)) - max(min(s.x1, s.x2), min(x1, x2)) > 1
     if x1 == x2 and not s.horizontal and abs(s.x1 - x1) < PARALLEL:
@@ -205,9 +213,9 @@ def _astar(
                 continue
             x1, y1 = grid.xs[cur[0]], grid.ys[cur[1]]
             x2, y2 = grid.xs[nx], grid.ys[ny]
-            if any(_seg_hits_box(x1, y1, x2, y2, b) for b in obstacles):
+            if any(seg_hits_box(x1, y1, x2, y2, b) for b in obstacles):
                 continue
-            if any(_overlaps(r, x1, y1, x2, y2) for r in routed):
+            if any(overlaps(r, x1, y1, x2, y2) for r in routed):
                 continue
             step = abs(x2 - x1) + abs(y2 - y1)
             # Bends cost less near the goal, so jogs happen late and leave one long labellable run.
@@ -304,7 +312,7 @@ def route(
     if mode == "bus":
         normal = [pe for pe in edges if pe.edge.src != pe.edge.dst]
         _route_bus(normal, nodes, direction)
-        _labels_only(edges, nodes, ramp)
+        place_labels(edges, nodes, ramp)
         return
     edges_all = edges
     edges = [pe for pe in edges if pe.edge.src != pe.edge.dst]
@@ -329,7 +337,7 @@ def route(
         routed = []
         failed: PEdge | None = None
         for pe in order:
-            path = _route_one(pe, nodes, boxes, frame, routed)
+            path = route_one(pe, nodes, boxes, frame, routed)
             if path is None:
                 failed = pe
                 break
@@ -349,7 +357,7 @@ def route(
         for pe in order:
             if pe.edge.id in done:
                 continue
-            path = _route_one(pe, nodes, boxes, frame, routed) or _route_one(pe, nodes, boxes, frame, [])
+            path = route_one(pe, nodes, boxes, frame, routed) or route_one(pe, nodes, boxes, frame, [])
             if path is None:
                 findings.append(
                     Finding(
@@ -364,10 +372,11 @@ def route(
             routed += [Seg(a[0], a[1], b[0], b[1], pe.edge.id) for a, b in itertools.pairwise(path)]
     if findings:
         raise DDError(findings)
-    _labels_only(edges_all, nodes, ramp)
+    place_labels(edges_all, nodes, ramp)
 
 
-def _labels_only(edges: list[PEdge], nodes: dict[str, PNode], ramp: dict[str, int]) -> None:
+def place_labels(edges: list[PEdge], nodes: dict[str, PNode], ramp: dict[str, int]) -> None:
+    """Place every edge label on its path (paths already set). Raises DDError if one cannot fit."""
     findings: list[Finding] = []
     routed = [Seg(a[0], a[1], b[0], b[1], pe.edge.id) for pe in edges for a, b in itertools.pairwise(pe.path)]
     labels: list[Box] = []
@@ -379,9 +388,11 @@ def _labels_only(edges: list[PEdge], nodes: dict[str, PNode], ramp: dict[str, in
         raise DDError(findings)
 
 
-def _route_one(
+def route_one(
     pe: PEdge, nodes: dict[str, PNode], boxes: list[Box], frame: Box, routed: list[Seg]
 ) -> list[Point] | None:
+    """Orthogonal path between pe's assigned ports avoiding `boxes` and collinear overlap with
+    `routed`; None when there is none."""
     sp, dp = pe.src_port, pe.dst_port
     assert sp is not None and dp is not None
     sn, dn = NORMAL[sp.side], NORMAL[dp.side]
@@ -389,7 +400,7 @@ def _route_one(
     d_stub = (dp.x + dn[0] * STUB, dp.y + dn[1] * STUB)
     obstacles = [b.inflate(CLEAR) for b in boxes]
     straight = (sp.x == dp.x or sp.y == dp.y) and _straight_ok(sp, dp, sn, dn, obstacles, nodes, pe)
-    if straight and not any(_overlaps(r, sp.x, sp.y, dp.x, dp.y) for r in routed):
+    if straight and not any(overlaps(r, sp.x, sp.y, dp.x, dp.y) for r in routed):
         return [(sp.x, sp.y), (dp.x, dp.y)]
     grid = _coords(boxes, [s_stub[0], d_stub[0]], [s_stub[1], d_stub[1]], frame)
     src_box, dst_box = nodes[pe.edge.src].box, nodes[pe.edge.dst].box
@@ -397,7 +408,7 @@ def _route_one(
     obs += [src_box.inflate(2), dst_box.inflate(2)]
     # The fixed port-to-stub segments must not run along an existing route either.
     for p, q in (((sp.x, sp.y), s_stub), (d_stub, (dp.x, dp.y))):
-        if any(_overlaps(r, p[0], p[1], q[0], q[1]) for r in routed):
+        if any(overlaps(r, p[0], p[1], q[0], q[1]) for r in routed):
             return None
     mid = _astar(s_stub, sn, d_stub, (-dn[0], -dn[1]), grid, obs, routed)
     if mid is None:
@@ -425,7 +436,7 @@ def _straight_ok(
     for pn in nodes.values():
         if pn.box in ends:
             continue
-        if _seg_hits_box(sp.x, sp.y, dp.x, dp.y, pn.box.inflate(CLEAR)):
+        if seg_hits_box(sp.x, sp.y, dp.x, dp.y, pn.box.inflate(CLEAR)):
             return False
     return True
 
@@ -467,10 +478,10 @@ def _place_label(
                 continue
             if any(box.intersects(lb) for lb in placed):
                 continue
-            if any(_seg_hits_box(s.x1, s.y1, s.x2, s.y2, box.inflate(2)) for s in others):
+            if any(seg_hits_box(s.x1, s.y1, s.x2, s.y2, box.inflate(2)) for s in others):
                 continue
             own = [s for j, s in enumerate(segs) if j != i]
-            if any(_seg_hits_box(p[0], p[1], q[0], q[1], box.inflate(5)) for p, q in own):
+            if any(seg_hits_box(p[0], p[1], q[0], q[1], box.inflate(5)) for p, q in own):
                 continue
             before = sum(abs(q[0] - p[0]) + abs(q[1] - p[1]) for p, q in segs[:i])
             d = before + abs(mx - a[0]) + abs(my - a[1])

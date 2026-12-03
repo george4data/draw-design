@@ -1,0 +1,32 @@
+{
+  "ddVersion": 1,
+  "type": "story-map",
+  "title": "Reporting, first release",
+  "description": "Four activities from finding data to trusting a report, sliced into MVP, release 2 and later. The cut ships one story per activity; row-level permissions is the riskiest story.",
+  "size": "doc-wide",
+  "storyMap": {
+    "activities": [
+      { "id": "find", "label": "Find the data", "steps": ["Search datasets", "Preview rows"] },
+      { "id": "build", "label": "Build the report", "steps": ["Pick columns", "Add a chart"] },
+      { "id": "share", "label": "Share it", "steps": ["Send a link"] },
+      { "id": "trust", "label": "Trust it", "steps": ["Check freshness"] }
+    ],
+    "slices": [
+      { "id": "mvp", "label": "MVP" },
+      { "id": "r2", "label": "Release 2" },
+      { "id": "later", "label": "Later" }
+    ],
+    "cut": "mvp",
+    "stories": [
+      { "id": "rpt-101", "title": "Keyword search", "activity": "find", "slice": "mvp", "ticket": "RPT-101", "estimate": "3pt" },
+      { "id": "rpt-102", "title": "Table + one chart", "activity": "build", "slice": "mvp", "ticket": "RPT-102", "estimate": "5pt" },
+      { "id": "rpt-103", "title": "Public link", "activity": "share", "slice": "mvp", "ticket": "RPT-103", "estimate": "2pt" },
+      { "id": "rpt-104", "title": "Last-updated stamp", "activity": "trust", "slice": "mvp", "ticket": "RPT-104", "estimate": "1pt" },
+      { "id": "rpt-110", "title": "Saved filters", "activity": "find", "slice": "r2", "ticket": "RPT-110", "estimate": "3pt" },
+      { "id": "rpt-112", "title": "Scheduled email", "activity": "share", "slice": "r2", "ticket": "RPT-112", "estimate": "5pt" },
+      { "id": "rpt-114", "title": "Row-level permissions", "activity": "trust", "slice": "r2", "ticket": "RPT-114", "estimate": "3pt", "risk": true },
+      { "id": "rpt-120", "title": "Natural-language query", "activity": "find", "slice": "later", "ticket": "RPT-120", "estimate": "8pt" },
+      { "id": "rpt-121", "title": "Alerting on anomalies", "activity": "trust", "slice": "later", "ticket": "RPT-121", "estimate": "5pt" }
+    ]
+  }
+}

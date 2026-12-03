@@ -4,11 +4,32 @@
   "family": "process",
   "grammar": "lanes",
   "wave": 3,
-  "status": "planned",
+  "status": "shipped",
   "feasibility": "easy",
   "budget": {
-    "stages": 6
+    "nodes": 6,
+    "edges": 0,
+    "accent": 1,
+    "stages": 6,
+    "rows": 3,
+    "pain": 2
   },
   "reference": "references/type-journey.md",
-  "example": "examples/journey.dd.json"
+  "example": "examples/journey.dd.json",
+  "roles": [
+    "sentiment"
+  ],
+  "directions": [
+    "LR"
+  ],
+  "defaultDirection": "LR",
+  "aliases": [
+    "user journey",
+    "journey map",
+    "customer journey",
+    "experience map",
+    "sentiment curve"
+  ],
+  "useWhen": "One persona's actions and feelings across up to 6 stages, where the dip in the sentiment curve is the finding.",
+  "legendBackend": "SENTIMENT CURVE"
 }

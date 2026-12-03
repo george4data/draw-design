@@ -1,0 +1,182 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "stages"
+  ],
+  "properties": {
+    "stages": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 8,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "label"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/id"
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 24
+          },
+          "evidence": {
+            "type": [
+              "string",
+              "object"
+            ],
+            "minLength": 1,
+            "maxLength": 28,
+            "additionalProperties": false,
+            "required": [
+              "label"
+            ],
+            "properties": {
+              "id": {
+                "$ref": "#/$defs/id"
+              },
+              "label": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 28
+              },
+              "detail": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 28
+              },
+              "focal": {
+                "type": "boolean"
+              }
+            }
+          },
+          "customer": {
+            "type": [
+              "string",
+              "object"
+            ],
+            "minLength": 1,
+            "maxLength": 28,
+            "additionalProperties": false,
+            "required": [
+              "label"
+            ],
+            "properties": {
+              "id": {
+                "$ref": "#/$defs/id"
+              },
+              "label": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 28
+              },
+              "detail": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 28
+              },
+              "focal": {
+                "type": "boolean"
+              }
+            }
+          },
+          "frontstage": {
+            "type": [
+              "string",
+              "object"
+            ],
+            "minLength": 1,
+            "maxLength": 28,
+            "additionalProperties": false,
+            "required": [
+              "label"
+            ],
+            "properties": {
+              "id": {
+                "$ref": "#/$defs/id"
+              },
+              "label": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 28
+              },
+              "detail": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 28
+              },
+              "focal": {
+                "type": "boolean"
+              }
+            }
+          },
+          "backstage": {
+            "type": [
+              "string",
+              "object"
+            ],
+            "minLength": 1,
+            "maxLength": 28,
+            "additionalProperties": false,
+            "required": [
+              "label"
+            ],
+            "properties": {
+              "id": {
+                "$ref": "#/$defs/id"
+              },
+              "label": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 28
+              },
+              "detail": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 28
+              },
+              "focal": {
+                "type": "boolean"
+              }
+            }
+          },
+          "support": {
+            "type": [
+              "string",
+              "object"
+            ],
+            "minLength": 1,
+            "maxLength": 28,
+            "additionalProperties": false,
+            "required": [
+              "label"
+            ],
+            "properties": {
+              "id": {
+                "$ref": "#/$defs/id"
+              },
+              "label": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 28
+              },
+              "detail": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 28
+              },
+              "focal": {
+                "type": "boolean"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

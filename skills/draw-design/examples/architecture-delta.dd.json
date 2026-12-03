@@ -1,0 +1,122 @@
+{
+  "ddVersion": 1,
+  "type": "architecture-delta",
+  "title": "Order fulfilment, v1 → v2",
+  "description": "The order API stops dispatching synchronously: a durable queue replaces the legacy dispatcher and the fulfilment worker moves behind it.",
+  "eyebrow": "Architecture delta",
+  "size": "fit",
+  "architectureDelta": {
+    "before": {
+      "label": "Before",
+      "note": "Synchronous dispatch · v1"
+    },
+    "after": {
+      "label": "After",
+      "note": "Queued fulfilment · v2"
+    },
+    "components": [
+      {
+        "id": "storefront",
+        "label": "Storefront",
+        "sublabel": "web:v1",
+        "status": "unchanged",
+        "at": [
+          1,
+          0
+        ]
+      },
+      {
+        "id": "api",
+        "label": "Orders API",
+        "sublabel": "/orders · v1",
+        "sublabelAfter": "/orders · v2",
+        "status": "changed",
+        "at": [
+          1,
+          1
+        ],
+        "focal": true,
+        "change": "Orders API v1 → v2: enqueue, not dispatch"
+      },
+      {
+        "id": "legacy",
+        "label": "Legacy dispatcher",
+        "sublabel": "dispatcher:v1",
+        "status": "removed",
+        "at": [
+          1,
+          2
+        ]
+      },
+      {
+        "id": "queue",
+        "label": "Order queue",
+        "sublabel": "durable · at-least-once",
+        "status": "added",
+        "at": [
+          1,
+          2
+        ]
+      },
+      {
+        "id": "worker",
+        "label": "Fulfilment worker",
+        "sublabel": "fulfilment:v1",
+        "status": "moved",
+        "at": [
+          0,
+          3
+        ],
+        "atAfter": [
+          2,
+          3
+        ]
+      },
+      {
+        "id": "db",
+        "label": "Orders database",
+        "sublabel": "PostgreSQL",
+        "status": "unchanged",
+        "at": [
+          1,
+          4
+        ]
+      }
+    ],
+    "relations": [
+      {
+        "id": "r1",
+        "from": "storefront",
+        "to": "api",
+        "label": "HTTPS",
+        "status": "unchanged"
+      },
+      {
+        "id": "r2",
+        "from": "api",
+        "to": "legacy",
+        "toAfter": "queue",
+        "status": "rewired"
+      },
+      {
+        "id": "r3",
+        "from": "legacy",
+        "to": "worker",
+        "status": "removed"
+      },
+      {
+        "id": "r4",
+        "from": "queue",
+        "to": "worker",
+        "status": "added"
+      },
+      {
+        "id": "r5",
+        "from": "worker",
+        "to": "db",
+        "label": "SQL",
+        "status": "unchanged"
+      }
+    ]
+  }
+}

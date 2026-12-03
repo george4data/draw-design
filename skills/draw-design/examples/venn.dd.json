@@ -1,0 +1,20 @@
+{
+  "ddVersion": 1,
+  "type": "venn",
+  "title": "Where a product is shippable",
+  "description": "Three overlapping sets, desirable, feasible and viable; only the region inside all three is shippable, the sweet spot the team aims for.",
+  "venn": {
+    "sets": [
+      { "id": "desirable", "label": "Desirable", "sublabel": "people want it" },
+      { "id": "feasible", "label": "Feasible", "sublabel": "we can build it" },
+      { "id": "viable", "label": "Viable", "sublabel": "business sustains" }
+    ],
+    "intersections": [
+      { "id": "shippable", "sets": ["desirable", "feasible", "viable"], "label": "Shippable", "sublabel": "the sweet spot", "focal": true },
+      { "id": "prototype", "sets": ["desirable", "feasible"], "label": "Prototype" },
+      { "id": "hobby", "sets": ["feasible", "viable"], "label": "Utility" },
+      { "id": "pitch", "sets": ["desirable", "viable"], "label": "Pitch deck" }
+    ],
+    "note": "Each pair alone falls short; ship from the centre."
+  }
+}

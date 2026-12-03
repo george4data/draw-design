@@ -4,11 +4,33 @@
   "family": "process",
   "grammar": "lanes",
   "wave": 3,
-  "status": "planned",
+  "status": "shipped",
   "feasibility": "easy",
   "budget": {
+    "nodes": 18,
+    "edges": 12,
+    "accent": 1,
     "stages": 6
   },
   "reference": "references/type-event-modeling.md",
-  "example": "examples/event-modeling.dd.json"
+  "example": "examples/event-modeling.dd.json",
+  "roles": [
+    "command",
+    "event",
+    "read-model"
+  ],
+  "directions": [
+    "LR"
+  ],
+  "defaultDirection": "LR",
+  "aliases": [
+    "event modeling",
+    "event model",
+    "event storming",
+    "commands and events",
+    "cqrs",
+    "read model"
+  ],
+  "useWhen": "Up to 6 ordered stages where the command, the event it emits and the read model it projects are the story.",
+  "legendBackend": "EVENT (FACT)"
 }

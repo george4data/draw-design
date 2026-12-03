@@ -4,9 +4,33 @@
   "family": "data",
   "grammar": "grid",
   "wave": 3,
-  "status": "planned",
+  "status": "shipped",
   "feasibility": "easy",
-  "budget": {},
+  "budget": {
+    "nodes": 84,
+    "edges": 0,
+    "accent": 1,
+    "roles": 6,
+    "components": 14
+  },
   "reference": "references/type-dp-security-matrix.md",
-  "example": "examples/dp-security-matrix.dd.json"
+  "example": "examples/dp-security-matrix.dd.json",
+  "roles": [
+    "cell"
+  ],
+  "directions": [
+    "TB"
+  ],
+  "defaultDirection": "TB",
+  "aliases": [
+    "dp security matrix",
+    "security matrix",
+    "access matrix",
+    "permission matrix",
+    "rbac matrix",
+    "role access grid",
+    "who can access what"
+  ],
+  "useWhen": "Who can do what: 2–6 roles × 2–14 platform components, one access level per cell, one critical rule accented.",
+  "legendBackend": "CELL"
 }

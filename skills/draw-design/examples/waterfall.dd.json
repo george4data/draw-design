@@ -1,0 +1,23 @@
+{
+  "ddVersion": 1,
+  "type": "waterfall",
+  "title": "Cloud spend bridge, FY25 to FY26",
+  "description": "Monthly cloud spend in thousands of dollars walks from the FY25 base of 240 through four changes to the FY26 plan of 236; storage tiering is the largest saving at 52.",
+  "waterfall": {
+    "axis": "Cloud spend · $K / mo",
+    "bars": [
+      { "id": "fy25", "label": "FY25 base", "kind": "total", "value": 240 },
+      { "id": "headcount", "label": "Headcount", "value": 64 },
+      { "id": "reserved", "label": "Reserved inst.", "value": -38 },
+      { "id": "ml", "label": "ML workloads", "value": 22 },
+      { "id": "storage", "label": "Storage tiering", "value": -52, "focal": true },
+      { "id": "fy26", "label": "FY26 plan", "kind": "total", "value": 236 }
+    ],
+    "keys": {
+      "total": "Start / end total",
+      "increase": "Cost added",
+      "decrease": "Cost removed",
+      "focal": "Storage tiering · largest saving"
+    }
+  }
+}

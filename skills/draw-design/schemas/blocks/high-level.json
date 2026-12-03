@@ -1,0 +1,286 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "phases",
+    "nodes"
+  ],
+  "properties": {
+    "phases": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 6,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "label"
+        ],
+        "properties": {
+          "label": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 28
+          },
+          "columns": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2
+          },
+          "tint": {
+            "type": "string",
+            "enum": [
+              "olive",
+              "slate",
+              "ochre",
+              "rust",
+              "plum"
+            ]
+          }
+        }
+      }
+    },
+    "concerns": {
+      "type": "array",
+      "maxItems": 4,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "label"
+        ],
+        "properties": {
+          "label": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 16
+          },
+          "tint": {
+            "type": "string",
+            "enum": [
+              "olive",
+              "slate",
+              "ochre",
+              "rust",
+              "plum"
+            ]
+          }
+        }
+      }
+    },
+    "sourcesLabel": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 20
+    },
+    "sources": {
+      "type": "array",
+      "maxItems": 4,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "label"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/id"
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 24
+          },
+          "sublabel": {
+            "type": "string",
+            "maxLength": 32
+          },
+          "tag": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9]{1,6}$"
+          },
+          "tint": {
+            "type": "string",
+            "enum": [
+              "olive",
+              "slate",
+              "ochre",
+              "rust",
+              "plum"
+            ]
+          },
+          "icon": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9_.:-]{0,80}$"
+          }
+        }
+      }
+    },
+    "cluster": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 24
+    },
+    "bar": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "label"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "sublabel": {
+          "type": "string",
+          "maxLength": 48
+        },
+        "tint": {
+          "type": "string",
+          "enum": [
+            "olive",
+            "slate",
+            "ochre",
+            "rust",
+            "plum"
+          ]
+        },
+        "icon": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9_.:-]{0,80}$"
+        }
+      }
+    },
+    "nodes": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 10,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "label",
+          "phase"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/id"
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 24
+          },
+          "sublabel": {
+            "type": "string",
+            "maxLength": 32
+          },
+          "phase": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 28
+          },
+          "tag": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9]{1,6}$"
+          },
+          "focal": {
+            "type": "boolean"
+          },
+          "tint": {
+            "type": "string",
+            "enum": [
+              "olive",
+              "slate",
+              "ochre",
+              "rust",
+              "plum"
+            ]
+          },
+          "icon": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9_.:-]{0,80}$"
+          }
+        }
+      }
+    },
+    "crosscuts": {
+      "type": "array",
+      "maxItems": 3,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "label"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/id"
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 32
+          },
+          "sublabel": {
+            "type": "string",
+            "maxLength": 48
+          },
+          "tint": {
+            "type": "string",
+            "enum": [
+              "olive",
+              "slate",
+              "ochre",
+              "rust",
+              "plum"
+            ]
+          },
+          "icon": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9_.:-]{0,80}$"
+          }
+        }
+      }
+    },
+    "connections": {
+      "type": "array",
+      "maxItems": 14,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "from",
+          "to"
+        ],
+        "properties": {
+          "from": {
+            "$ref": "#/$defs/id"
+          },
+          "to": {
+            "$ref": "#/$defs/id"
+          },
+          "label": {
+            "type": "string",
+            "maxLength": 10
+          },
+          "style": {
+            "type": "string",
+            "enum": [
+              "query"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

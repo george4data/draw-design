@@ -1,0 +1,18 @@
+{
+  "ddVersion": 1,
+  "type": "loop",
+  "size": "doc-wide",
+  "title": "The self-improving loop",
+  "description": "Six stations run clockwise from capture to learn and back to capture; every station writes back to one shared operating record, and the human decision is the gate that matters.",
+  "loop": {
+    "hub": { "id": "memory", "label": "Shared memory", "sublabel": "one record, every loop" },
+    "stations": [
+      { "id": "capture", "label": "Capture", "sublabel": "signals in / intake", "spokeLabel": "SIGNALS" },
+      { "id": "research", "label": "Research", "sublabel": "evidence pulled" },
+      { "id": "decide", "label": "Decide", "sublabel": "human approves", "focal": true },
+      { "id": "act", "label": "Act", "sublabel": "work ships", "spokeLabel": "OUTCOMES" },
+      { "id": "measure", "label": "Measure", "sublabel": "outcomes logged" },
+      { "id": "learn", "label": "Learn", "sublabel": "playbook updated" }
+    ]
+  }
+}

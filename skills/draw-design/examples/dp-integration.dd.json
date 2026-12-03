@@ -1,0 +1,50 @@
+{
+  "ddVersion": 1,
+  "type": "dp-integration",
+  "title": "Retail data platform",
+  "description": "Four sources feed ingestion into object storage; a federated query engine serves BI, notebooks, the public site and partners; identity and logging cover the whole layer.",
+  "eyebrow": "Integration surfaces",
+  "size": "fit",
+  "dpIntegration": {
+    "label": "Data platform",
+    "sources": [
+      { "id": "crm", "label": "CRM", "sublabel": "customer records" },
+      { "id": "pos", "label": "POS exports", "sublabel": "daily CSV batches" },
+      { "id": "events", "label": "Event stream", "sublabel": "near-real-time events" },
+      { "id": "erp", "label": "ERP database", "sublabel": "SQL · MariaDB" }
+    ],
+    "rows": [
+      { "kind": "bar", "id": "orchestrator", "label": "Orchestrator", "sublabel": "schedules · retries · lineage", "tag": "DAG" },
+      { "kind": "row", "nodes": [
+        { "id": "ingest", "label": "Ingestion", "sublabel": "flow-based ETL", "tag": "INGEST" },
+        { "id": "storage", "label": "Object storage", "sublabel": "versioned data objects", "tag": "STORE", "focal": true },
+        { "id": "query", "label": "Query engine", "sublabel": "federated SQL access", "tag": "SQL", "focal": true }
+      ] }
+    ],
+    "consumers": [
+      { "id": "bi", "label": "BI tool", "sublabel": "dashboards · reports" },
+      { "id": "notebooks", "label": "Notebooks", "sublabel": "Python · exploration" },
+      { "id": "website", "label": "Public website", "sublabel": "open data portal" },
+      { "id": "partners", "label": "Partner API", "sublabel": "scoped data products" }
+    ],
+    "footer": [
+      { "id": "idp", "label": "Identity provider", "sublabel": "SSO · service identities · policy groups", "tint": "rust" },
+      { "id": "logging", "label": "Centralized logging", "sublabel": "platform events · audit trail · retention", "tint": "slate" }
+    ],
+    "flows": [
+      { "from": "crm", "to": "ingest", "label": "REST" },
+      { "from": "pos", "to": "ingest", "label": "SFTP" },
+      { "from": "events", "to": "ingest", "label": "KAFKA" },
+      { "from": "erp", "to": "query", "label": "FEDERATE", "style": "federated" },
+      { "from": "ingest", "to": "storage", "label": "WRITE" },
+      { "from": "storage", "to": "query", "label": "READ" },
+      { "from": "orchestrator", "to": "ingest" },
+      { "from": "orchestrator", "to": "storage" },
+      { "from": "orchestrator", "to": "query" },
+      { "from": "query", "to": "bi", "label": "JDBC" },
+      { "from": "query", "to": "notebooks", "label": "KERNEL" },
+      { "from": "query", "to": "website", "label": "HTTPS" },
+      { "from": "query", "to": "partners", "label": "REST" }
+    ]
+  }
+}

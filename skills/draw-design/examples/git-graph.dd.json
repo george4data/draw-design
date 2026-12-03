@@ -1,0 +1,27 @@
+{
+  "ddVersion": 1,
+  "type": "git-graph",
+  "title": "Release 1.2 branching model",
+  "description": "Main on top; feat/billing merges back into main, release/1.2 is cut from a later main commit, takes a hotfix, is tagged v1.2.0 and merges back.",
+  "size": "doc-wide",
+  "gitGraph": {
+    "lanes": [
+      { "id": "main", "label": "main" },
+      { "id": "release", "label": "release/1.2" },
+      { "id": "billing", "label": "feat/billing" }
+    ],
+    "commits": [
+      { "id": "c0", "lane": "main", "column": 0 },
+      { "id": "c1", "lane": "billing", "column": 1, "parent": "c0" },
+      { "id": "c2", "lane": "billing", "column": 2 },
+      { "id": "m1", "lane": "main", "column": 3, "merge": ["c0", "c2"], "label": "merge" },
+      { "id": "c3", "lane": "main", "column": 4 },
+      { "id": "r0", "lane": "release", "column": 5, "parent": "c3", "label": "cut" },
+      { "id": "h1", "lane": "release", "column": 6, "label": "hotfix", "focal": true },
+      { "id": "r1", "lane": "release", "column": 7, "tag": "v1.2.0", "focal": true },
+      { "id": "m2", "lane": "main", "column": 8, "merge": ["c3", "r1"] }
+    ],
+    "focalLabel": "Hotfix / release",
+    "note": "Columns are time; a merge is a dot with two parents."
+  }
+}

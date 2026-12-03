@@ -4,11 +4,31 @@
   "family": "strategy",
   "grammar": "bands",
   "wave": 2,
-  "status": "planned",
+  "status": "shipped",
   "feasibility": "easy",
   "budget": {
+    "nodes": 6,
+    "edges": 0,
+    "accent": 1,
     "layers": 6
   },
   "reference": "references/type-pyramid.md",
-  "example": "examples/pyramid.dd.json"
+  "example": "examples/pyramid.dd.json",
+  "roles": [
+    "level"
+  ],
+  "directions": [
+    "TB"
+  ],
+  "defaultDirection": "TB",
+  "aliases": [
+    "pyramid",
+    "funnel",
+    "conversion funnel",
+    "hierarchy of needs",
+    "value pyramid",
+    "priority ranks"
+  ],
+  "useWhen": "A ranked hierarchy (rare apex, broad base) or a conversion funnel of 4–6 levels.",
+  "legendBackend": "LEVEL"
 }

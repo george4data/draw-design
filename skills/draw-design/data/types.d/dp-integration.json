@@ -4,11 +4,33 @@
   "family": "structural",
   "grammar": "layered",
   "wave": 3,
-  "status": "planned",
+  "status": "shipped",
   "feasibility": "medium",
   "budget": {
-    "nodes": 20
+    "nodes": 20,
+    "edges": 20,
+    "accent": 12
   },
   "reference": "references/type-dp-integration.md",
-  "example": "examples/dp-integration.dd.json"
+  "example": "examples/dp-integration.dd.json",
+  "roles": [
+    "input",
+    "backend"
+  ],
+  "directions": [
+    "LR"
+  ],
+  "defaultDirection": "LR",
+  "aliases": [
+    "data platform integration",
+    "integration topology",
+    "platform integration map",
+    "sources and consumers",
+    "hub and spoke data platform",
+    "integration surfaces"
+  ],
+  "useWhen": "Which sources plug into a data platform, which consumers plug out, and over which protocol each wire runs.",
+  "legendBackend": "PLATFORM COMPONENT",
+  "edgeLabelMax": 10,
+  "icons": true
 }

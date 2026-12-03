@@ -1,0 +1,42 @@
+{
+  "ddVersion": 1,
+  "type": "data-flow",
+  "title": "Analytics platform data flow",
+  "description": "Admins open the platform, engineers land and stage the data, scientists model the anonymised tables and consumers read the published views; the anonymised handoff is the pivot.",
+  "size": "doc-wide",
+  "dataFlow": {
+    "lanes": [
+      { "id": "admins", "label": "Data admins", "key": "ADM" },
+      { "id": "engineers", "label": "Data engineers", "key": "ENG" },
+      { "id": "scientists", "label": "Data scientists", "key": "SCI" },
+      { "id": "consumers", "label": "Data consumers", "key": "CON" }
+    ],
+    "steps": [
+      { "id": "collect", "label": "Collect" },
+      { "id": "store", "label": "Store" },
+      { "id": "transform", "label": "Transform" },
+      { "id": "analyze", "label": "Analyze", "focal": true },
+      { "id": "publish", "label": "Publish" }
+    ],
+    "nodes": [
+      { "id": "setup", "lane": "admins", "step": "collect", "title": "Project setup", "sub": "create · assign roles", "tool": "platform console" },
+      { "id": "access", "lane": "admins", "step": "store", "title": "Access control", "sub": "bucket policies", "tool": "object store · LDAP" },
+      { "id": "ingest", "lane": "engineers", "step": "collect", "title": "Source ingest", "sub": "ext. sources → raw", "tool": "NiFi · API · SFTP", "in": "WB", "out": "DB" },
+      { "id": "raw", "lane": "engineers", "step": "store", "title": "Raw store", "sub": "raw landing zone", "tool": "object store", "in": "DB", "out": "DB" },
+      { "id": "stage", "lane": "engineers", "step": "transform", "title": "Clean and stage", "sub": "raw → staging → anon", "tool": "NiFi · Trino", "in": "DB", "out": "TB" },
+      { "id": "model", "lane": "scientists", "step": "analyze", "title": "Explore and model", "sub": "anon data → insights", "tool": "JupyterHub · Trino", "in": "TB", "out": "FL", "focal": true },
+      { "id": "findings", "lane": "scientists", "step": "publish", "title": "Publish findings", "sub": "models → dashboards", "tool": "Superset · reports", "in": "FL", "out": "TB" },
+      { "id": "query", "lane": "consumers", "step": "publish", "title": "Query insights", "sub": "aggregated views", "tool": "Trino (read-only)", "in": "TB" }
+    ],
+    "flows": [
+      { "from": "setup", "to": "access" },
+      { "from": "setup", "to": "ingest", "kind": "trigger" },
+      { "from": "access", "to": "raw", "kind": "trigger" },
+      { "from": "ingest", "to": "raw" },
+      { "from": "raw", "to": "stage" },
+      { "from": "stage", "to": "model", "focal": true, "label": "anon data" },
+      { "from": "model", "to": "findings" },
+      { "from": "findings", "to": "query", "kind": "publish" }
+    ]
+  }
+}

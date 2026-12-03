@@ -19,7 +19,7 @@
 | LR-T001 | colours come from the theme palette |
 | LR-T002 | fonts come from the theme |
 | LR-T005 | no shadows, glass or gradients |
-| LR-L001 | the legend covers exactly the treatments and edge kinds used |
+| LR-L001 | the legend covers exactly the treatments and edge kinds used (a type's own mark keys are allowed besides) |
 | LR-X001 | links are `https:`, `mailto:` or internal page links only |
 | LR-X002 | images are embedded data URIs or draw.io built-in library paths |
 | LR-I001 | every AWS / GCP / Azure / Kubernetes shape is in the verified catalog (otherwise draw.io may draw an empty box; `warn` on other files) |

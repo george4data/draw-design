@@ -4,11 +4,33 @@
   "family": "time",
   "grammar": "lanes",
   "wave": 3,
-  "status": "planned",
+  "status": "shipped",
   "feasibility": "easy",
   "budget": {
-    "cards": 12
+    "nodes": 12,
+    "edges": 0,
+    "accent": 1,
+    "cards": 12,
+    "activities": 5,
+    "slices": 3
   },
   "reference": "references/type-story-map.md",
-  "example": "examples/story-map.dd.json"
+  "example": "examples/story-map.dd.json",
+  "roles": [
+    "story"
+  ],
+  "directions": [
+    "LR"
+  ],
+  "defaultDirection": "LR",
+  "aliases": [
+    "story map",
+    "user story map",
+    "release plan",
+    "mvp slice",
+    "walking skeleton",
+    "backbone"
+  ],
+  "useWhen": "A narrative backbone of up to 5 activities sliced into up to 3 releases, where the release cut is the decision.",
+  "legendBackend": "STORY CARD"
 }

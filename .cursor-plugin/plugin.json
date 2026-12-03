@@ -1,7 +1,7 @@
 {
   "name": "draw-design",
   "displayName": "Draw Design",
-  "description": "Editorial, on-brand diagrams as native, editable draw.io files. Architecture (with official AWS, Google Cloud, Azure and Kubernetes icons), flowcharts, sequence diagrams, swimlanes, state machines, trees, org charts and layer stacks. Lints every diagram against editorial rules and exports PNG, SVG and PDF through draw.io Desktop.",
+  "description": "Editorial, on-brand diagrams as native, editable draw.io files: 54 types, from architecture (with official AWS, Google Cloud, Azure and Kubernetes icons), data flows, flowcharts, sequence, ER/UML/schema and deployment maps to journeys, blueprints, Gantt and critical-path plans, bar, line, scatter, waterfall, Sankey, radar and treemap charts, Wardley maps, fishbones and exploded or axonometric views. Lints every diagram against editorial rules and exports PNG, SVG and PDF through draw.io Desktop.",
   "version": "0.1.0",
   "author": {
     "name": "George Pulinattu"

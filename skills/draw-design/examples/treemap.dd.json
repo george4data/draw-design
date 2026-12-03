@@ -1,0 +1,21 @@
+{
+  "ddVersion": 1,
+  "type": "treemap",
+  "title": "Asia holds more than half the world's people",
+  "description": "World population by continent, mid-2023: Asia 4.78 billion (59%), Africa 1.48, Europe 0.75, North America 0.61, South America 0.43, Oceania 0.05.",
+  "treemap": {
+    "items": [
+      { "label": "Asia", "value": 4.78, "focal": true },
+      { "label": "Africa", "value": 1.48 },
+      { "label": "Europe", "value": 0.75 },
+      { "label": "North America", "value": 0.61 },
+      { "label": "South America", "value": 0.43 },
+      { "label": "Oceania", "value": 0.05 }
+    ],
+    "suffix": "B",
+    "whole": "world",
+    "encoding": "population",
+    "rampKey": "Other continents",
+    "note": "UN WPP via OWID, mid-2023"
+  }
+}

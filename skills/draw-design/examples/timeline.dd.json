@@ -1,0 +1,16 @@
+{
+  "ddVersion": 1,
+  "type": "timeline",
+  "title": "From first post to schematic skill",
+  "description": "Five dated releases of the diagram method between February 2025 and April 2026, spaced by real elapsed time, with the v3 complexity budget as the milestone.",
+  "timeline": {
+    "events": [
+      { "id": "first-post", "date": "2025-02", "title": "First post" },
+      { "id": "v1", "date": "2025-04", "title": "Design v1" },
+      { "id": "v2", "date": "2025-09", "title": "Design v2", "sublabel": "typography pass" },
+      { "id": "v3", "date": "2026-01", "title": "Design v3", "sublabel": "complexity budget", "focal": true },
+      { "id": "skill", "date": "2026-04", "dateLabel": "Apr 2026 · now", "title": "Schematic skill", "sublabel": "eight diagram types" }
+    ],
+    "note": "Spacing is proportional to real elapsed time."
+  }
+}

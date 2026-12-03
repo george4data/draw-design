@@ -4,12 +4,32 @@
   "family": "charts",
   "grammar": "bespoke",
   "wave": 4,
-  "status": "planned",
+  "status": "shipped",
   "feasibility": "hard",
   "budget": {
     "nodes": 8,
-    "edges": 12
+    "edges": 0,
+    "accent": 2,
+    "flows": 12,
+    "columns": 3
   },
   "reference": "references/type-sankey.md",
-  "example": "examples/sankey.dd.json"
+  "example": "examples/sankey.dd.json",
+  "roles": [
+    "stage"
+  ],
+  "directions": [
+    "LR"
+  ],
+  "defaultDirection": "LR",
+  "aliases": [
+    "sankey",
+    "flow quantity",
+    "budget flow",
+    "allocation flow",
+    "split and merge",
+    "where it goes"
+  ],
+  "useWhen": "Show where a quantity goes as it splits and merges across exactly three stages (band thickness carries data).",
+  "legendBackend": "OTHER"
 }

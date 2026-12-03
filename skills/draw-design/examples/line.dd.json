@@ -1,0 +1,17 @@
+{
+  "ddVersion": 1,
+  "type": "line",
+  "title": "Weekly signups by channel, W1–W8",
+  "description": "Signups per week from three channels on a zero baseline; organic search grows from 120 to 210 while direct and referral stay flat.",
+  "line": {
+    "axis": "Signups / week",
+    "x": ["W1", "W2", "W3", "W4", "W5", "W6", "W7", "W8"],
+    "area": true,
+    "series": [
+      { "id": "organic", "name": "Organic", "values": [120, 135, 148, 162, 155, 178, 195, 210], "focal": true },
+      { "id": "direct", "name": "Direct", "values": [80, 82, 88, 90, 86, 92, 95, 98] },
+      { "id": "referral", "name": "Referral", "values": [45, 52, 48, 60, 55, 68, 62, 75] }
+    ],
+    "keys": { "organic": "Organic · focal" }
+  }
+}

@@ -1,7 +1,7 @@
 # Swimlane
 
 **Use when** a process crosses teams, systems or people and the **handoffs between them** are the story (waiting, rework, approvals).
-**Don't use** for decision-heavy logic inside one team (flowchart), or for message timing between services (sequence).
+**Don't use** for decision-heavy logic inside one team (flowchart), for message timing between services (sequence), or for what happens to each document at every step (created, delayed, inspected, filed) rather than who owns the step (`procedure-chart`).
 
 ## Layout grammar
 

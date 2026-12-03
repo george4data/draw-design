@@ -14,6 +14,19 @@ def update_golden(request: pytest.FixtureRequest) -> bool:
     return bool(request.config.getoption("--update-golden"))
 
 
+@pytest.fixture
+def planned_sankey(monkeypatch: pytest.MonkeyPatch) -> str:
+    """Every registry type ships now; pretend sankey is still planned to test that path."""
+    import dataclasses
+
+    from ddraw import registry
+
+    real = registry.types()
+    fake = {**real, "sankey": dataclasses.replace(real["sankey"], status="planned")}
+    monkeypatch.setattr(registry, "types", lambda: fake)
+    return "sankey"
+
+
 @pytest.fixture(autouse=True)
 def isolated_home(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
     home = tmp_path / "dd-home"

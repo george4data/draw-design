@@ -1,0 +1,24 @@
+{
+  "ddVersion": 1,
+  "type": "quadrant",
+  "title": "Q3 roadmap: impact against effort",
+  "description": "Eight candidate projects placed by expected impact and effort; the schematic skill is the one high-impact, low-effort item to start tomorrow.",
+  "quadrant": {
+    "x": "Effort",
+    "y": "Impact",
+    "quadrants": { "tl": "Do first", "tr": "Major projects", "bl": "Quick wins", "br": "Avoid" },
+    "focalQuadrant": "tl",
+    "items": [
+      { "id": "schematic", "label": "Schematic skill v4", "x": 18, "y": 82, "focal": true },
+      { "id": "changelog", "label": "Update changelog", "x": 32, "y": 64 },
+      { "id": "refresh", "label": "Design v4 refresh", "x": 62, "y": 82 },
+      { "id": "publication", "label": "New publication", "x": 78, "y": 70 },
+      { "id": "footer", "label": "Fix footer link", "x": 22, "y": 30 },
+      { "id": "og-tags", "label": "Update OG tags", "x": 36, "y": 14 },
+      { "id": "pipeline", "label": "Rewrite build pipeline", "x": 60, "y": 14 },
+      { "id": "nuxt", "label": "Port to Nuxt", "x": 80, "y": 30 }
+    ],
+    "keys": { "focal": "Start tomorrow", "other": "Candidate project" },
+    "note": "Position is the signal; colour marks the one action item."
+  }
+}

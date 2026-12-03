@@ -1,0 +1,22 @@
+{
+  "ddVersion": 1,
+  "type": "heatmap",
+  "title": "CI failure rate by service and sprint",
+  "description": "Share of CI runs that failed, five services by six sprints; payments in sprint 4 spiked to 47% after a deploy regression.",
+  "heatmap": {
+    "rows": ["auth", "payments", "api-gateway", "billing", "notifications"],
+    "cols": ["S1", "S2", "S3", "S4", "S5", "S6"],
+    "rowAxis": "Service",
+    "colAxis": "Sprint",
+    "unit": "%",
+    "values": [
+      [4, 5, 6, 3, 2, 2],
+      [3, 4, 5, 47, 6, 4],
+      [2, 3, 4, 2, 1, 1],
+      [5, 7, 9, 6, 4, 3],
+      [1, 2, 2, 2, 1, 1]
+    ],
+    "focal": { "row": "payments", "col": "S4", "label": "Regression", "key": "Payments S4 · deploy regression, now fixed" },
+    "note": "Illustrative CI failure rates"
+  }
+}

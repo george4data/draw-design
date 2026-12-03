@@ -20,6 +20,10 @@ The spec is the only thing you write. `ddraw build` validates it strictly: **unk
 | `legend` | no | `"auto"` | `false` to suppress |
 | `iconStyle` | no | `vendor` | `vendor` (official colours) or `mono` (theme ink; `aws4` and `kubernetes` only). Only with node icons |
 
+## Type blocks
+
+Graph types (architecture, flowchart, state, tree, org-chart, layers, swimlane, dependency) use `nodes`, `edges` and `zones`. Most other types take their content in one top-level block named after the type in camelCase: `"steps"`, `"gantt"`, `"heatmap"`, `"er"`, `"umlClass"`, `"dbSchema"`, `"sequence"`. The block's shape is in `references/type-<slug>.md`; `ddraw schema` prints the full schema. A block for a different type than `type` is refused (`SPEC-013`). Callouts may target the ids defined inside the block.
+
 ## Nodes
 
 ```json

@@ -4,11 +4,36 @@
   "family": "spatial",
   "grammar": "projection",
   "wave": 4,
-  "status": "planned",
+  "status": "shipped",
   "feasibility": "hard",
   "budget": {
-    "tags": 8
+    "nodes": 8,
+    "edges": 0,
+    "accent": 1,
+    "tags": 8,
+    "boxes": 40
   },
   "reference": "references/type-axonometric-plan.md",
-  "example": "examples/axonometric-plan.dd.json"
+  "example": "examples/axonometric-plan.dd.json",
+  "roles": [
+    "room",
+    "building"
+  ],
+  "directions": [
+    "TB"
+  ],
+  "defaultDirection": "TB",
+  "aliases": [
+    "axonometric plan",
+    "axonometric",
+    "isometric plan",
+    "floor plan",
+    "site plan",
+    "office layout",
+    "campus map",
+    "store layout",
+    "warehouse layout"
+  ],
+  "useWhen": "One floor or site seen from above at an angle, with rooms or buildings tagged in place and what stands on them to scale.",
+  "legendBackend": "ROOM"
 }

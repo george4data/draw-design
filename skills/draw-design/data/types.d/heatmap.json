@@ -4,9 +4,31 @@
   "family": "charts",
   "grammar": "grid",
   "wave": 2,
-  "status": "planned",
+  "status": "shipped",
   "feasibility": "easy",
-  "budget": {},
+  "budget": {
+    "nodes": 56,
+    "edges": 0,
+    "accent": 1,
+    "rows": 7,
+    "cols": 8
+  },
   "reference": "references/type-heatmap.md",
-  "example": "examples/heatmap.dd.json"
+  "example": "examples/heatmap.dd.json",
+  "roles": [
+    "cell"
+  ],
+  "directions": [
+    "TB"
+  ],
+  "defaultDirection": "TB",
+  "aliases": [
+    "heatmap",
+    "heat map",
+    "matrix of rates",
+    "cross-tab",
+    "confusion matrix"
+  ],
+  "useWhen": "A row × column cross-tab (3–7 × 3–8) where one cell is the story.",
+  "legendBackend": "CELL"
 }

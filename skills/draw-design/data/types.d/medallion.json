@@ -4,11 +4,31 @@
   "family": "data",
   "grammar": "bands",
   "wave": 3,
-  "status": "planned",
+  "status": "shipped",
   "feasibility": "medium",
   "budget": {
+    "nodes": 6,
+    "edges": 5,
+    "accent": 2,
     "tiers": 6
   },
   "reference": "references/type-medallion.md",
-  "example": "examples/medallion.dd.json"
+  "example": "examples/medallion.dd.json",
+  "roles": [
+    "tier"
+  ],
+  "directions": [
+    "LR"
+  ],
+  "defaultDirection": "LR",
+  "aliases": [
+    "medallion",
+    "bronze silver gold",
+    "data tiers",
+    "storage tiers",
+    "lakehouse layers",
+    "raw to archive"
+  ],
+  "useWhen": "Multi-tier storage of one dataset (raw → anonymised → aggregated → archive) with tool, format and writer per tier.",
+  "legendBackend": "TIER"
 }

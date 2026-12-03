@@ -4,13 +4,34 @@
   "family": "structural",
   "grammar": "layered",
   "wave": 2,
-  "status": "planned",
+  "status": "shipped",
   "feasibility": "easy",
   "budget": {
     "zones": 3,
     "nodes": 6,
-    "edges": 8
+    "edges": 8,
+    "accent": 2,
+    "chips": 9
   },
   "reference": "references/type-deployment.md",
-  "example": "examples/deployment.dd.json"
+  "example": "examples/deployment.dd.json",
+  "roles": [
+    "backend",
+    "store",
+    "external"
+  ],
+  "directions": [
+    "LR"
+  ],
+  "defaultDirection": "LR",
+  "aliases": [
+    "deployment diagram",
+    "deployment view",
+    "infrastructure placement",
+    "runtime view",
+    "hosting diagram",
+    "where it runs"
+  ],
+  "useWhen": "Which host, environment and network boundary each artifact runs in, with replicas and versions.",
+  "legendBackend": "INFRA NODE"
 }

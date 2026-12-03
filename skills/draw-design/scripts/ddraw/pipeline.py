@@ -10,8 +10,9 @@ from ddraw import registry
 from ddraw.emit import mxgraph
 from ddraw.errors import DDError, Finding
 from ddraw.ir import Box, Page, PEdge, TextItem
-from ddraw.layout import bands, lanes, layered, sequence, sizing, tree
 from ddraw.layout import page as page_mod
+from ddraw.layout import sizing
+from ddraw.layout.types import hook
 from ddraw.lint.runner import lint_text
 from ddraw.route import router
 from ddraw.spec.model import Spec
@@ -73,36 +74,6 @@ def resolve_theme_for(project: Path | None, profile: str | None = None) -> Theme
     return load_theme(None)
 
 
-YES = {"YES", "Y", "TRUE", "OK", "PASS"}
-NO = {"NO", "N", "FALSE", "FAIL"}
-
-
-def type_conventions(spec: Spec, direction: str) -> dict[str, float]:
-    """Type grammar defaults (only where the spec gave no hint). Returns order-axis bias per node.
-
-    Flowchart: YES exits right, NO exits below. In TB the YES target sits to the right of the
-    decision; in LR the NO target sits below it.
-    """
-    bias: dict[str, float] = {}
-    if spec.type == "flowchart":
-        decisions = {n.id for n in spec.nodes if n.role == "decision"}
-        tb = direction in ("TB", "BT")
-        for e in spec.edges:
-            if e.src not in decisions:
-                continue
-            if e.label in YES:
-                if not e.from_side:
-                    e.from_side = "right"
-                if tb:
-                    bias[e.dst] = bias.get(e.dst, 0.0) + 1.0
-            elif e.label in NO:
-                if not e.from_side:
-                    e.from_side = "bottom"
-                if not tb:
-                    bias[e.dst] = bias.get(e.dst, 0.0) + 1.0
-    return bias
-
-
 def compose(spec: Spec, theme: Theme) -> Page:
     presets = registry.presets()
     preset = dict(presets["presets"][spec.size])
@@ -114,79 +85,53 @@ def compose(spec: Spec, theme: Theme) -> Page:
     fw, fh = (VIRTUAL, VIRTUAL) if fit else (preset["width"], preset["height"])
     frame = Box(0, 0, fw, fh)
     page = Page(spec=spec, preset=preset, ramp=ramp, direction=direction, frame=frame, content=frame)
-    page.nodes = sizing.size_nodes(spec.nodes, ramp)
+    page.theme = theme
+    type_size = hook(spec.type, "size")
+    type_layout = hook(spec.type, "layout")
+    page.nodes = type_size(spec, ramp) if callable(type_size) else sizing.size_nodes(spec.nodes, ramp)
     page.edges = [PEdge(edge=e) for e in spec.edges]
     content_top = page_mod.header(page)
-    nodes_legend, edges_legend = page_mod.legend_items(page)
-    has_legend = spec.legend and bool(nodes_legend or edges_legend)
-    rows = page_mod.legend_rows(page, fw if not fit else 1280) if has_legend else 0
+    lg = page_mod.legend_items(page)
+    has_legend = spec.legend and bool(lg.entries)
+    rows = page_mod.legend_rows(lg, page, fw if not fit else 1280) if has_legend else 0
     strip = page_mod.strip_height(rows)
     bottom = fh - safe - (strip + 16 if has_legend else 0)
     if spec.callouts:
         content_top += 24
+    if any(c.corner in ("bl", "br") for c in spec.callouts):
+        bottom -= 28  # room for a bottom-corner callout inside the safe area, legend or not
     area = Box(safe, content_top, fw - 2 * safe, bottom - content_top)
     page.content = area
-    if info.grammar == "bands":
-        bands.layout(spec, page.nodes, area, ramp, fit)
-    elif info.grammar == "lifelines":
-        sequence.layout(page, area, fit)
-    elif info.grammar == "lanes":
-        page.zones = lanes.layout(spec, page.nodes, area, ramp, fit)
-    elif info.grammar == "tree":
-        try:
-            tree.layout(spec, page.nodes, area, direction, fit)
-        except DDError:
-            alt = next((d for d in info.directions if d != direction), "")
-            if spec.direction or not alt:
-                raise
-            direction = page.direction = alt
-            tree.layout(spec, page.nodes, area, direction, fit)
-    elif info.grammar == "layered":
-        try:
-            page.zones = layered.layout(
-                spec, page.nodes, area, direction, ramp, fit=fit, bias=type_conventions(spec, direction)
-            )
-        except DDError as exc:
-            alt = next((d for d in info.directions if d != direction), "")
-            if spec.direction or not alt or not any(f.code == "LAYOUT-001" for f in exc.findings):
-                raise
-            direction = page.direction = alt
-            page.nodes = sizing.size_nodes(spec.nodes, ramp)
-            for e in spec.edges:
-                e.from_side = next(
-                    (
-                        x["fromSide"]
-                        for i, x in enumerate(spec.raw.get("edges", []))
-                        if i == e.index and "fromSide" in x
-                    ),
-                    "",
-                )
-            try:
-                page.zones = layered.layout(
-                    spec, page.nodes, area, direction, ramp, fit=fit, bias=type_conventions(spec, direction)
-                )
-            except DDError as exc2:
-                exc2.findings[0].message += f" (also tried {info.default_direction})"
-                raise
-    else:
-        raise DDError([Finding("LAYOUT-000", f"no layout engine for grammar {info.grammar!r} yet")])
+    if not callable(type_layout):
+        raise DDError([Finding("LAYOUT-000", f"type {spec.type!r} has no layout module yet")])
+    type_layout(page, area, fit)
+    if page.layout_legend is not None:  # keys that depend on the layout (the module reserved room)
+        lg = page.layout_legend
+        has_legend = spec.legend and bool(lg.entries)
+        strip = page_mod.strip_height(page_mod.legend_rows(lg, page, fw)) if has_legend and not fit else 0
+        if strip and any(c.corner in ("bl", "br") for c in spec.callouts):
+            # bottom callouts hang under page.content: keep them above the strip the module reserved
+            page.content = Box(area.x, area.y, area.w, min(area.h, fh - safe - strip - 16 - 28 - area.y))
     if fit:
         boxes = [pn.box for pn in page.nodes.values()] + [z.box for z in page.zones.values()]
         boxes += [x.box for x in page.extras if not x.parent]
+        if page.prerouted:  # self-routed edges and their labels may reach past the nodes
+            boxes += [Box(px, py, 0, 0) for pe in page.edges for px, py in pe.path]
+            boxes += [pe.label_box for pe in page.edges if pe.label_box is not None]
         right = max(b.right for b in boxes)
         lowest = max(b.bottom for b in boxes)
         title_w = max((t.box.right for t in page.texts), default=0)
         fw = ceil4(max(right, title_w) + safe)
         if has_legend:
-            fw = max(fw, min(ceil4(safe + page_mod.legend_natural_width(page) + safe), 1280))
-            strip = page_mod.strip_height(page_mod.legend_rows(page, fw))
+            fw = max(fw, min(ceil4(safe + page_mod.legend_natural_width(lg) + safe), 1280))
+            strip = page_mod.strip_height(page_mod.legend_rows(lg, page, fw))
         fh = ceil4(lowest + 24 + strip + safe)
         page.frame = Box(0, 0, fw, fh)
         page.content = Box(safe, content_top, fw - 2 * safe, lowest - content_top)
     if not page.prerouted:
-        router.route(page.edges, page.nodes, page.frame.inflate(-8), direction, ramp, mode=info.routing)
+        router.route(page.edges, page.nodes, page.frame.inflate(-8), page.direction, ramp, mode=info.routing)
     if has_legend:
-        page_mod.legend(page, page.frame.h - safe - strip)
+        page_mod.legend(lg, page, page.frame.h - safe - strip)
     for i, c in enumerate(spec.callouts):
         tw = ceil4(width(c.text, 14, "serif") + 8)
         right = c.corner in ("tr", "br")

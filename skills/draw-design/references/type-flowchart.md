@@ -1,7 +1,7 @@
 # Flowchart
 
 **Use when** you show decision logic: a process with branches, where questions decide the path.
-**Don't use** for handoffs between teams (swimlane, planned), message timing (sequence, planned), or a straight list of steps (write a numbered list).
+**Don't use** for handoffs between teams (swimlane), message timing (sequence), a straight list of steps (write a numbered list), or people and paperwork moving through an administrative procedure (`procedure-chart`: there a diamond means *inspection*, here it means *decision*; never mix the two in one legend).
 
 ## Layout grammar
 

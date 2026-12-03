@@ -1,0 +1,56 @@
+{
+  "ddVersion": 1,
+  "type": "service-blueprint",
+  "title": "Trial to paid: what the customer never sees",
+  "description": "Five-stage service blueprint from sign-up to first invoice. The customer just retries a payment; below the line of visibility the dunning job times out after four hours.",
+  "size": "doc-wide",
+  "serviceBlueprint": {
+    "stages": [
+      {
+        "id": "signup",
+        "label": "Sign up",
+        "evidence": "Welcome email",
+        "customer": "Create account",
+        "frontstage": "Welcome screen",
+        "backstage": "CRM write",
+        "support": "Email service"
+      },
+      {
+        "id": "activate",
+        "label": "Activate",
+        "evidence": "Product UI",
+        "customer": "Use product",
+        "frontstage": "In-app nags",
+        "backstage": "Usage meter",
+        "support": "Analytics"
+      },
+      {
+        "id": "limit",
+        "label": "Hit the limit",
+        "evidence": "Paywall",
+        "customer": "Retry payment",
+        "frontstage": "Pay modal",
+        "backstage": { "id": "dunning", "label": "dunning-job timeout", "detail": "dunning-job · 4h", "focal": true },
+        "support": "Card processor"
+      },
+      {
+        "id": "upgrade",
+        "label": "Upgrade",
+        "evidence": "Checkout form",
+        "customer": "Pick plan",
+        "frontstage": "Checkout",
+        "backstage": "Tax calc",
+        "support": "—"
+      },
+      {
+        "id": "invoice",
+        "label": "First invoice",
+        "evidence": "PDF invoice",
+        "customer": "Read bill",
+        "frontstage": "Receipt",
+        "backstage": "Ledger",
+        "support": "General ledger"
+      }
+    ]
+  }
+}

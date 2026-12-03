@@ -1,0 +1,48 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["effect", "bones"],
+  "properties": {
+    "effect": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "label"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "label": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "eyebrow": { "type": "string", "minLength": 1, "maxLength": 16 }
+      }
+    },
+    "bones": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 6,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "label", "causes"],
+        "properties": {
+          "id": { "$ref": "#/$defs/id" },
+          "label": { "type": "string", "minLength": 1, "maxLength": 18 },
+          "focal": { "type": "boolean" },
+          "causes": {
+            "type": "array",
+            "maxItems": 3,
+            "items": { "type": "string", "minLength": 1, "maxLength": 36 }
+          }
+        }
+      }
+    },
+    "keys": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "bone": { "type": "string", "maxLength": 24 },
+        "root": { "type": "string", "maxLength": 24 },
+        "cause": { "type": "string", "maxLength": 24 },
+        "effect": { "type": "string", "maxLength": 24 }
+      }
+    },
+    "note": { "type": "string", "maxLength": 80 }
+  }
+}

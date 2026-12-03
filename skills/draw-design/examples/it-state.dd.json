@@ -1,0 +1,37 @@
+{
+  "ddVersion": 1,
+  "type": "it-state",
+  "title": "Retail reporting today",
+  "description": "Store exports land on a shared drive, analysts copy them into spreadsheets, and a manually refreshed portal emails PDF packs to regional managers.",
+  "eyebrow": "Retail · before the platform",
+  "size": "doc-wide",
+  "itState": {
+    "zones": [
+      { "id": "collection", "label": "Collection", "components": [
+        { "id": "pos", "label": "Point-of-Sale Exports", "sublabel": "nightly · CSV" },
+        { "id": "online", "label": "Online Store Export", "sublabel": "orders · flat file" },
+        { "id": "supplier", "label": "Supplier Price Lists", "sublabel": "external · XLSX", "role": "external" }
+      ] },
+      { "id": "processing", "label": "Processing", "components": [
+        { "id": "drive", "label": "Shared Drive", "sublabel": "no version control", "note": "department folders", "focal": true },
+        { "id": "sheets", "label": "Spreadsheet Handoffs", "sublabel": "local workbooks · macros", "note": "manual reconciliation" },
+        { "id": "rdbms", "label": "On-prem RDBMS", "sublabel": "inventory · finance", "role": "store", "tint": "olive" }
+      ] },
+      { "id": "dissemination", "label": "Dissemination", "components": [
+        { "id": "portal", "label": "Reporting Portal", "sublabel": "manual refresh", "focal": true },
+        { "id": "packs", "label": "Email Report Packs", "sublabel": "weekly · PDF" },
+        { "id": "managers", "label": "Regional Managers", "sublabel": "12 store regions", "role": "external" }
+      ] }
+    ],
+    "connectors": [
+      { "from": "pos", "to": "drive", "label": "CSV" },
+      { "from": "online", "to": "drive", "label": "EXPORT" },
+      { "from": "supplier", "to": "drive", "label": "XLSX", "dashed": true },
+      { "from": "drive", "to": "sheets", "label": "COPY", "style": "accent", "dashed": true },
+      { "from": "sheets", "to": "rdbms", "label": "LOAD", "style": "neutral" },
+      { "from": "sheets", "to": "portal", "label": "XLSX", "style": "accent" },
+      { "from": "portal", "to": "packs", "label": "PDF" },
+      { "from": "packs", "to": "managers", "label": "EMAIL", "dashed": true }
+    ]
+  }
+}

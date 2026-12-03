@@ -1,0 +1,52 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["classes"],
+  "properties": {
+    "classes": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "name"],
+        "properties": {
+          "id": { "$ref": "#/$defs/id" },
+          "name": { "type": "string", "minLength": 1, "maxLength": 32 },
+          "stereotype": { "enum": ["interface", "abstract", "enumeration"] },
+          "focal": { "type": "boolean" },
+          "attributes": {
+            "type": "array",
+            "items": { "type": "string", "minLength": 1, "maxLength": 48 }
+          },
+          "operations": {
+            "type": "array",
+            "items": { "type": "string", "minLength": 1, "maxLength": 48 }
+          },
+          "place": { "$ref": "#/$defs/place" }
+        }
+      }
+    },
+    "relations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["from", "to", "kind"],
+        "properties": {
+          "id": { "$ref": "#/$defs/id" },
+          "from": { "$ref": "#/$defs/id" },
+          "to": { "$ref": "#/$defs/id" },
+          "kind": {
+            "enum": ["inheritance", "realization", "composition", "aggregation", "association", "dependency"]
+          },
+          "label": { "type": "string", "maxLength": 14 },
+          "multiplicity": {
+            "type": "string",
+            "pattern": "^([0-9*]+(\\.\\.[0-9*]+)?)?:([0-9*]+(\\.\\.[0-9*]+)?)?$"
+          }
+        }
+      }
+    }
+  }
+}

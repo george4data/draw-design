@@ -17,9 +17,26 @@ BASE_ROLES = ("backend", "store", "external", "input", "optional", "security")
 
 
 @lru_cache(maxsize=1)
+def spec_schema() -> dict[str, Any]:
+    """The core spec schema plus one top-level property per type block (`schemas/blocks/<slug>.json`)."""
+    from ddraw.layout.types import block_key
+
+    schema: dict[str, Any] = json.loads((SCHEMAS_DIR / "spec.schema.json").read_text(encoding="utf-8"))
+    for path in sorted((SCHEMAS_DIR / "blocks").glob("*.json")):
+        schema["properties"][block_key(path.stem)] = json.loads(path.read_text(encoding="utf-8"))
+    return schema
+
+
+def block_slugs() -> dict[str, str]:
+    """Block key → owning type slug."""
+    from ddraw.layout.types import block_key
+
+    return {block_key(p.stem): p.stem for p in sorted((SCHEMAS_DIR / "blocks").glob("*.json"))}
+
+
+@lru_cache(maxsize=1)
 def _validator() -> Validator:
-    schema = json.loads((SCHEMAS_DIR / "spec.schema.json").read_text(encoding="utf-8"))
-    return Validator(schema)
+    return Validator(spec_schema())
 
 
 def load_json(path: Path) -> dict[str, Any]:
@@ -50,10 +67,38 @@ def validate(data: dict[str, Any]) -> tuple[Spec | None, list[Finding]]:
     if any(f.severity == "error" for f in findings):
         return None, findings
     spec = from_dict(data)
+    findings.extend(_type_module_checks(spec))
+    if any(f.severity == "error" for f in findings):
+        return None, findings
     findings.extend(semantic(spec))
     if any(f.severity == "error" for f in findings):
         return None, findings
     return spec, findings
+
+
+def _type_module_checks(spec: Spec) -> list[Finding]:
+    """Reject another type's block, then let the type module expand its own block (prepare)."""
+    from ddraw.layout.types import block_key, hook
+
+    out: list[Finding] = []
+    own = block_key(spec.type)
+    for key, slug in block_slugs().items():
+        if key in spec.raw and key != own:
+            out.append(
+                Finding(
+                    "SPEC-013",
+                    f"the {key!r} block belongs to {slug} diagrams, not {spec.type}",
+                    pointer=f"/{key}",
+                    fix=f'set "type": "{slug}" or remove the block',
+                )
+            )
+    info = registry.types().get(spec.type)
+    if out or info is None or info.status == "planned":
+        return out
+    prepare = hook(spec.type, "prepare")
+    if callable(prepare):
+        prepare(spec)
+    return out
 
 
 def semantic(spec: Spec) -> list[Finding]:
@@ -174,10 +219,6 @@ def semantic(spec: Spec) -> list[Finding]:
                     fix="shorten it or drop it if the layout implies it",
                 )
             )
-    if info.routing == "bus":
-        out.extend(_tree_checks(spec))
-    if info.grammar == "lifelines":
-        out.extend(_sequence_checks(spec, info))
     budget = registry.type_budget(spec.type, spec.detail)
     accents = sum(1 for n in spec.nodes if n.focal) + sum(1 for e in spec.edges if e.kind == "accent")
     if accents > budget["accent"]:
@@ -217,28 +258,11 @@ def semantic(spec: Spec) -> list[Finding]:
             )
         )
     out += _icon_checks(spec, info)
-    if spec.type == "flowchart":
-        for n in spec.nodes:
-            if n.role == "decision":
-                exits = [e for e in spec.edges if e.src == n.id]
-                if len(exits) > budget.get("decisionExits", 3):
-                    out.append(
-                        Finding(
-                            "LR-Y-flowchart-001",
-                            f"decision {n.id!r} has {len(exits)} exits; max 3",
-                            pointer="/edges",
-                        )
-                    )
-                for e in exits:
-                    if not e.label:
-                        out.append(
-                            Finding(
-                                "LR-Y-flowchart-002",
-                                f"exit {e.id} of decision {n.id!r} is unlabelled",
-                                pointer=f"/edges/{e.index}/label",
-                                fix="label every exit, e.g. YES / NO",
-                            )
-                        )
+    from ddraw.layout.types import hook
+
+    type_check = hook(spec.type, "check")
+    if callable(type_check):
+        out += type_check(spec)
     return out
 
 
@@ -357,140 +381,6 @@ def _icon_checks(spec: Spec, info: registry.TypeInfo) -> list[Finding]:
                 pointer=base,
                 severity="warn",
                 fix="give every service an icon or none (externals, clients and actors are exempt)",
-            )
-        )
-    return out
-
-
-def _sequence_checks(spec: Spec, info: registry.TypeInfo) -> list[Finding]:
-    out: list[Finding] = []
-    seq = spec.raw.get("sequence")
-    if not isinstance(seq, dict):
-        return [
-            Finding(
-                "SPEC-030",
-                'sequence diagrams need a "sequence" block with participants and messages',
-                pointer="/sequence",
-                fix="see references/type-sequence.md",
-            )
-        ]
-    if spec.raw.get("nodes") or spec.raw.get("edges"):
-        out.append(
-            Finding(
-                "SPEC-031",
-                "use sequence.participants and sequence.messages, not nodes/edges",
-                pointer="/nodes",
-            )
-        )
-    budget = registry.type_budget(spec.type, spec.detail)
-    if len(spec.nodes) > budget.get("lifelines", 5):
-        out.append(
-            Finding(
-                "LR-B005",
-                f"{len(spec.nodes)} lifelines; at most {budget.get('lifelines', 5)}",
-                pointer="/sequence/participants",
-                fix="merge participants or split the flow",
-            )
-        )
-    n_msgs = len(spec.edges)
-    frags = seq.get("fragments", [])
-    if len(frags) > budget.get("fragments", 2):
-        out.append(
-            Finding(
-                "LR-B005",
-                f"{len(frags)} fragments; at most {budget.get('fragments', 2)}",
-                pointer="/sequence/fragments",
-            )
-        )
-    spans: list[tuple[int, int]] = []
-    for i, f in enumerate(frags):
-        lo, hi = int(f["from"]), int(f["to"])
-        if not 1 <= lo <= hi <= n_msgs:
-            out.append(
-                Finding(
-                    "SPEC-032",
-                    f"fragment covers messages {lo}–{hi}; messages are numbered 1–{n_msgs}",
-                    pointer=f"/sequence/fragments/{i}",
-                )
-            )
-        if "elseAt" in f and not lo < int(f["elseAt"]) <= hi:
-            out.append(
-                Finding(
-                    "SPEC-033",
-                    "elseAt must fall inside the fragment, after its first message",
-                    pointer=f"/sequence/fragments/{i}/elseAt",
-                )
-            )
-        if "elseAt" in f and f["kind"] != "alt":
-            out.append(
-                Finding(
-                    "SPEC-033",
-                    "only alt fragments have an else region",
-                    pointer=f"/sequence/fragments/{i}/elseAt",
-                )
-            )
-        for a, b in spans:
-            overlap = not (hi < a or lo > b)
-            nested = (a <= lo and hi <= b) or (lo <= a and b <= hi)
-            if overlap and not nested:
-                out.append(
-                    Finding(
-                        "SPEC-034", "fragments must nest or be disjoint", pointer=f"/sequence/fragments/{i}"
-                    )
-                )
-        spans.append((lo, hi))
-    return out
-
-
-def _tree_checks(spec: Spec) -> list[Finding]:
-    out: list[Finding] = []
-    budget = registry.type_budget(spec.type, spec.detail)
-    parents: dict[str, list[str]] = {}
-    children: dict[str, list[str]] = {}
-    for e in spec.edges:
-        parents.setdefault(e.dst, []).append(e.src)
-        children.setdefault(e.src, []).append(e.dst)
-    for i, n in enumerate(spec.nodes):
-        if len(parents.get(n.id, [])) > 1:
-            out.append(
-                Finding(
-                    "LR-Y-tree-001",
-                    f"{n.id!r} has {len(parents[n.id])} parents; a tree has one",
-                    pointer=f"/nodes/{i}",
-                    fix="use an architecture or dependency diagram for fan-in",
-                )
-            )
-        if len(children.get(n.id, [])) > budget.get("breadth", 5):
-            out.append(
-                Finding(
-                    "LR-Y-tree-002",
-                    f"{n.id!r} has {len(children[n.id])} children; at most {budget.get('breadth', 5)}",
-                    pointer=f"/nodes/{i}",
-                    fix="group children under intermediate nodes (pods, teams)",
-                )
-            )
-    roots = [n.id for n in spec.nodes if n.id not in parents]
-    if not roots and spec.nodes:
-        out.append(Finding("LR-Y-tree-003", "no root: every node has a parent (cycle)", pointer="/edges"))
-    depth: dict[str, int] = {}
-
-    def walk(node: str, d: int, seen: frozenset[str]) -> None:
-        if node in seen:
-            return
-        depth[node] = max(depth.get(node, 0), d)
-        for c in children.get(node, []):
-            walk(c, d + 1, seen | {node})
-
-    for r in roots:
-        walk(r, 1, frozenset())
-    deepest = max(depth.values(), default=0)
-    if deepest > budget.get("depth", 4):
-        out.append(
-            Finding(
-                "LR-Y-tree-004",
-                f"tree is {deepest} levels deep; at most {budget.get('depth', 4)}",
-                pointer="/nodes",
-                fix="collapse a level or split into overview + subtree",
             )
         )
     return out

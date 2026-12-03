@@ -1,0 +1,19 @@
+{
+  "ddVersion": 1,
+  "type": "wardley",
+  "title": "AI assistant: what to build, what to buy",
+  "description": "Eight components of an AI assistant from the user-visible answer down to GPU compute, placed by evolution; agent orchestration is custom-built today and moving toward product.",
+  "wardley": {
+    "components": [
+      { "id": "answer", "label": "Answer in the flow of work", "stage": "custom", "needs": ["chat-ui"] },
+      { "id": "chat-ui", "label": "Chat UI", "stage": "product", "needs": ["agents"] },
+      { "id": "agents", "label": "Agent orchestration", "stage": "custom", "movesTo": "product", "movesToAt": 0.3, "needs": ["eval", "vector", "llm"] },
+      { "id": "eval", "label": "Eval harness", "stage": "genesis", "needs": ["llm"] },
+      { "id": "vector", "label": "Vector store", "stage": "product", "needs": ["storage"] },
+      { "id": "llm", "label": "LLM API", "stage": "product", "at": 0.8, "needs": ["gpu"] },
+      { "id": "gpu", "label": "GPU compute", "stage": "commodity" },
+      { "id": "storage", "label": "Object storage", "stage": "commodity" }
+    ],
+    "note": "One accent: the arrow marks what is about to commoditise."
+  }
+}

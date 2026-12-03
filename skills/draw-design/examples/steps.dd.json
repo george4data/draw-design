@@ -1,0 +1,16 @@
+{
+  "ddVersion": 1,
+  "type": "steps",
+  "title": "How we make product decisions",
+  "description": "A five-stage decision method: frame, research, synthesize, decide and ship, with synthesis as the step that turns evidence into one direction.",
+  "steps": {
+    "stages": [
+      { "id": "frame", "title": "Frame", "description": ["Define the decision", "and its success signal"] },
+      { "id": "research", "title": "Research", "description": ["Gather evidence from", "customers, operators"] },
+      { "id": "synth", "title": "Synthesize", "description": ["Turn observations into", "one testable direction"], "focal": true },
+      { "id": "decide", "title": "Decide", "description": ["Commit the scope and", "name the trade-offs"] },
+      { "id": "ship", "title": "Ship", "description": ["Release, measure and", "feed learning forward"] }
+    ],
+    "note": "Equal spacing shows order, not elapsed time."
+  }
+}

@@ -4,11 +4,34 @@
   "family": "process",
   "grammar": "lanes",
   "wave": 3,
-  "status": "planned",
+  "status": "shipped",
   "feasibility": "easy",
   "budget": {
+    "nodes": 30,
+    "edges": 0,
+    "accent": 1,
     "stages": 6
   },
   "reference": "references/type-service-blueprint.md",
-  "example": "examples/service-blueprint.dd.json"
+  "example": "examples/service-blueprint.dd.json",
+  "roles": [
+    "evidence",
+    "customer",
+    "frontstage",
+    "backstage",
+    "support"
+  ],
+  "directions": [
+    "LR"
+  ],
+  "defaultDirection": "LR",
+  "aliases": [
+    "service blueprint",
+    "blueprint",
+    "line of visibility",
+    "frontstage backstage",
+    "service design map"
+  ],
+  "useWhen": "4–6 stages of a service where what the customer sees vs the hidden backstage work (the line of visibility) is the story.",
+  "legendBackend": "VISIBLE ACTION"
 }

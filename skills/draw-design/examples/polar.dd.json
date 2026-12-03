@@ -1,0 +1,21 @@
+{
+  "ddVersion": 1,
+  "type": "polar",
+  "title": "Request demand by UTC window",
+  "description": "Normalised request demand across eight three-hour UTC windows, clockwise from midnight; the 12–15 window is the daily peak.",
+  "polar": {
+    "unit": "% of daily peak",
+    "scale": { "min": 0, "max": 100 },
+    "categories": [
+      { "id": "w00", "label": "00–03", "value": 32 },
+      { "id": "w03", "label": "03–06", "value": 18 },
+      { "id": "w06", "label": "06–09", "value": 24 },
+      { "id": "w09", "label": "09–12", "value": 58 },
+      { "id": "w12", "label": "12–15", "value": 100, "focal": true },
+      { "id": "w15", "label": "15–18", "value": 82 },
+      { "id": "w18", "label": "18–21", "value": 76 },
+      { "id": "w21", "label": "21–24", "value": 45 }
+    ],
+    "note": "Illustrative normalised workload profile."
+  }
+}

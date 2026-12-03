@@ -1,0 +1,36 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["scale", "categories"],
+  "properties": {
+    "unit": { "type": "string", "minLength": 1, "maxLength": 32 },
+    "scale": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["max"],
+      "properties": {
+        "min": { "type": "number" },
+        "max": { "type": "number" }
+      }
+    },
+    "categories": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 8,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "label", "value"],
+        "properties": {
+          "id": { "$ref": "#/$defs/id" },
+          "label": { "type": "string", "minLength": 1, "maxLength": 16 },
+          "value": { "type": "number" },
+          "focal": { "type": "boolean" }
+        }
+      }
+    },
+    "startAngle": { "type": "number", "minimum": -180, "maximum": 180 },
+    "clockwise": { "type": "boolean" },
+    "note": { "type": "string", "maxLength": 80 }
+  }
+}

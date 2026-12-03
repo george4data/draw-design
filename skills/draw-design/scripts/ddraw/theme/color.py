@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import re
+from functools import lru_cache
 
 RGB = tuple[float, float, float]
 
@@ -10,6 +11,7 @@ _HEX = re.compile(r"^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$")
 _RGBA = re.compile(r"^rgba?\(\s*([\d.]+)\s*,\s*([\d.]+)\s*,\s*([\d.]+)\s*(?:,\s*([\d.]+)\s*)?\)$")
 
 
+@lru_cache(maxsize=1024)
 def parse(value: str) -> tuple[RGB, float]:
     """Parse `#rgb`, `#rrggbb`, `rgb()` or `rgba()` into (rgb 0-255, alpha 0-1)."""
     v = value.strip()
@@ -31,6 +33,7 @@ def to_hex(rgb: RGB) -> str:
     return "#" + "".join(f"{max(0, min(255, round(c))):02x}" for c in rgb)
 
 
+@lru_cache(maxsize=8192)
 def composite(fg: str, bg: str, alpha: float | None = None) -> str:
     """Blend `fg` (optionally at an extra `alpha`) over opaque `bg`; return opaque hex."""
     (fr, fg_, fb), fa = parse(fg)

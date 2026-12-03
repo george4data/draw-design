@@ -39,52 +39,56 @@
 | Type | Status | Budget |
 |---|---|---|
 | `architecture` | shipped | nodes 9, edges 12, zones 3, accent 2 |
-| `er` | planned | entities 8 |
+| `er` | shipped | nodes 8, edges 10, accent 1, entities 8 |
 | `flowchart` | shipped | nodes 9, edges 12, accent 2, decisionExits 3 |
 | `layers` | shipped | nodes 6, edges 5, accent 2, layers 6 |
-| `nested` | planned | levels 6 |
+| `nested` | shipped | levels 6, nodes 1, edges 0, accent 1 |
 | `org-chart` | shipped | nodes 12, edges 12, accent 2, depth 4, breadth 5 |
 | `sequence` | shipped | nodes 5, edges 12, accent 2, lifelines 5, fragments 2 |
 | `state` | shipped | nodes 9, edges 12, accent 2 |
 | `swimlane` | shipped | nodes 9, edges 12, accent 2, lanes 5, zones 5 |
 | `tree` | shipped | nodes 9, edges 12, accent 2, depth 4, breadth 5 |
-| `bar` | planned | bars 8 |
-| `db-schema` | planned | nodes 5, edges 6 |
-| `dependency` | planned | edges 14 |
-| `deployment` | planned | zones 3, nodes 6, edges 8 |
-| `gantt` | planned | tasks 12 |
-| `heatmap` | planned | universal |
-| `kanban` | planned | columns 5, cards 12 |
-| `process` | planned | lanes 6, steps 12 |
-| `pyramid` | planned | layers 6 |
-| `quadrant` | planned | items 12 |
-| `steps` | planned | stages 7 |
-| `timeline` | planned | universal |
-| `uml-class` | planned | nodes 7, edges 8 |
-| `venn` | planned | circles 3 |
-| `architecture-delta` | planned | nodes 8, edges 10 |
-| `data-flow` | planned | lanes 4, steps 6 |
-| `dp-integration` | planned | nodes 20 |
-| `dp-security-matrix` | planned | universal |
-| `event-modeling` | planned | stages 6 |
-| `fishbone` | planned | bones 6 |
-| `high-level` | planned | universal |
-| `it-state` | planned | nodes 16 |
-| `journey` | planned | stages 6 |
-| `line` | planned | series 5 |
-| `loop` | planned | stations 8 |
-| `medallion` | planned | tiers 6 |
-| `polar` | planned | categories 8 |
-| `requirement-traceability` | planned | rows 6 |
-| `sbgn` | planned | nodes 15, edges 16 |
-| `scatter` | planned | points 30 |
-| `service-blueprint` | planned | stages 6 |
-| `story-map` | planned | cards 12 |
-| `treemap` | planned | cells 8 |
-| `unit-grid` | planned | universal |
-| `wardley` | planned | edges 12 |
-| `waterfall` | planned | bars 8 |
-| `axonometric-plan` | planned | tags 8 |
-| `exploded` | planned | parts 5 |
-| `radar` | planned | axes 5, series 5 |
-| `sankey` | planned | nodes 8, edges 12 |
+| `bar` | shipped | nodes 8, edges 0, accent 1, bars 8, series 2, stackSeries 3 |
+| `db-schema` | shipped | nodes 5, edges 6, accent 2, rows 8 |
+| `dependency` | shipped | nodes 9, edges 14, accent 2, ranks 4 |
+| `deployment` | shipped | zones 3, nodes 6, edges 8, accent 2, chips 9 |
+| `gantt` | shipped | nodes 12, edges 0, accent 1, tasks 12, zones 4 |
+| `heatmap` | shipped | nodes 56, edges 0, accent 1, rows 7, cols 8 |
+| `kanban` | shipped | nodes 12, edges 0, accent 2, columns 5, cards 12, cardsPerColumn 4 |
+| `process` | shipped | nodes 12, edges 16, accent 3, lanes 6, steps 12 |
+| `pyramid` | shipped | nodes 6, edges 0, accent 1, layers 6 |
+| `quadrant` | shipped | nodes 12, edges 0, accent 1, items 12 |
+| `steps` | shipped | nodes 7, edges 0, accent 1, stages 7 |
+| `timeline` | shipped | nodes 9, edges 0, accent 1, events 9 |
+| `uml-class` | shipped | nodes 7, edges 8, accent 2, members 5 |
+| `venn` | shipped | nodes 7, edges 0, accent 1, circles 3 |
+| `architecture-delta` | shipped | nodes 16, edges 20, accent 2 |
+| `data-flow` | shipped | nodes 12, edges 14, accent 2, lanes 4, steps 6 |
+| `dp-integration` | shipped | nodes 20, edges 20, accent 12 |
+| `dp-security-matrix` | shipped | nodes 84, edges 0, accent 1, roles 6, components 14 |
+| `event-modeling` | shipped | nodes 18, edges 12, accent 1, stages 6 |
+| `fishbone` | shipped | nodes 7, edges 0, accent 2, bones 6, causes 18 |
+| `git-graph` | shipped | nodes 16, edges 20, accent 2, lanes 5, commits 16 |
+| `high-level` | shipped | nodes 14, edges 14, accent 4 |
+| `it-state` | shipped | zones 4, nodes 16, edges 16, accent 4 |
+| `journey` | shipped | nodes 6, edges 0, accent 1, stages 6, rows 3, pain 2 |
+| `line` | shipped | nodes 5, edges 0, accent 1, series 5, points 12 |
+| `loop` | shipped | nodes 9, edges 16, accent 1, stations 8 |
+| `medallion` | shipped | nodes 6, edges 5, accent 2, tiers 6 |
+| `packet-structure` | shipped | nodes 9, edges 0, accent 1, rows 6, fields 9 |
+| `polar` | shipped | nodes 8, edges 0, accent 1, categories 8 |
+| `procedure-chart` | shipped | nodes 24, edges 32, accent 2, steps 12, columns 5, artifacts 3, handoffs 6 |
+| `requirement-traceability` | shipped | nodes 24, edges 0, accent 2, rows 6 |
+| `sbgn` | shipped | nodes 15, edges 16, accent 2, zones 1, macromolecules 7, processes 6, sinks 2 |
+| `scatter` | shipped | nodes 3, edges 0, accent 1, points 30, labels 3 |
+| `schedule-network` | shipped | nodes 8, edges 12, accent 2, tasks 8, ranks 5 |
+| `service-blueprint` | shipped | nodes 30, edges 0, accent 1, stages 6 |
+| `story-map` | shipped | nodes 12, edges 0, accent 1, cards 12, activities 5, slices 3 |
+| `treemap` | shipped | nodes 8, edges 0, accent 1, cells 8 |
+| `unit-grid` | shipped | nodes 100, edges 0, accent 1 |
+| `wardley` | shipped | nodes 9, edges 12, accent 2, movements 2 |
+| `waterfall` | shipped | nodes 8, edges 0, accent 1, bars 8, subtotals 1 |
+| `axonometric-plan` | shipped | nodes 8, edges 0, accent 1, tags 8, boxes 40 |
+| `exploded` | shipped | nodes 5, edges 0, accent 1, parts 5 |
+| `radar` | shipped | nodes 5, edges 0, accent 1, axes 5, series 5 |
+| `sankey` | shipped | nodes 8, edges 0, accent 2, flows 12, columns 3 |

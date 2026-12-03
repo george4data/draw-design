@@ -9,7 +9,7 @@ from collections.abc import Callable
 from ddraw import __version__
 from ddraw.emit import styles
 from ddraw.icons import catalog
-from ddraw.ir import Box, ExtraCell, Page, PEdge, PNode, Point
+from ddraw.ir import Box, ExtraCell, LegendItem, Page, PEdge, PNode, Point
 from ddraw.layout import sizing
 from ddraw.theme.model import Theme
 
@@ -109,6 +109,21 @@ def edge_geom(
     return "".join(parts)
 
 
+def free_edge_geom(points: list[Point]) -> str:
+    """Geometry of an edge with no source/target cell: end points plus waypoints."""
+    (sx, sy), (tx, ty), mid = points[0], points[-1], points[1:-1]
+    parts = [
+        '<mxGeometry relative="1" as="geometry">',
+        f'<mxPoint x="{n(sx)}" y="{n(sy)}" as="sourcePoint"/>',
+        f'<mxPoint x="{n(tx)}" y="{n(ty)}" as="targetPoint"/>',
+    ]
+    if mid:
+        pts = "".join(f'<mxPoint x="{n(x)}" y="{n(y)}"/>' for x, y in mid)
+        parts.append(f'<Array as="points">{pts}</Array>')
+    parts.append("</mxGeometry>")
+    return "".join(parts)
+
+
 def node_label(pn: PNode, theme: Theme, ramp: dict[str, int]) -> str:
     if pn.shape in ("dot", "ring"):
         return ""
@@ -186,7 +201,7 @@ def write(page: Page, theme: Theme) -> str:
         w.cell(
             f"dd-{zid}",
             value=tracked(pz.zone.label.upper(), 0.14),
-            style=styles.zone_style(theme, pz.zone.role, pz.depth),
+            style=pz.style or styles.zone_style(theme, pz.zone.role, pz.depth),
             parent=pid,
             vertex=True,
             geometry=geom(pz.box, ox, oy),
@@ -207,7 +222,7 @@ def write(page: Page, theme: Theme) -> str:
         return chain
 
     for x in page.extras:
-        if x.role in ("fragment", "guard", "else"):
+        if x.role in ("fragment", "guard", "else") or (x.style and x.z == "back"):
             _write_extra(w, x, page, theme)
 
     # Edges are normally written before nodes so lines sit behind boxes.
@@ -232,8 +247,9 @@ def write(page: Page, theme: Theme) -> str:
             user["dd-icon"] = icon.id
         w.cell(
             f"dd-{pn.id}",
-            value=node_label(pn, theme, ramp),
-            style=styles.node_style(
+            value=node_label(pn, theme, ramp) if pn.label is None else pn.label,
+            style=pn.style
+            or styles.node_style(
                 theme,
                 pn.treatment,
                 pn.shape,
@@ -276,7 +292,7 @@ def write(page: Page, theme: Theme) -> str:
             )
 
     for x in page.extras:
-        if x.role == "activation":
+        if x.role == "activation" or (x.style and x.z != "back"):
             _write_extra(w, x, page, theme)
     if not page.edges_first:
         for pe in sorted(page.edges, key=lambda e: e.edge.index):
@@ -312,21 +328,15 @@ def write(page: Page, theme: Theme) -> str:
                 user={"dd-role": "legend"},
             )
     for item in page.legend:
+        _write_legend_item(w, item, theme)
+    if page.legend_note is not None:
+        note = page.legend_note
         w.cell(
-            f"dd-{item.id}",
-            style=styles.legend_swatch(theme, item.kind, item.key),
+            "dd-legend-note",
+            value=esc(note.text),
+            style=styles.text_style(theme, "legend-note", 12, "right"),
             vertex=True,
-            geometry=geom(
-                item.swatch if item.kind == "node" else Box(item.swatch.x, item.swatch.y - 4, 20, 8)
-            ),
-            user={"dd-role": "legend", "dd-legend-key": item.key},
-        )
-        w.cell(
-            f"dd-{item.id}-text",
-            value=tracked(item.label, 0.08),
-            style=styles.text_style(theme, "legend", 8),
-            vertex=True,
-            geometry=geom(item.text),
+            geometry=geom(note.box),
             user={"dd-role": "legend"},
         )
 
@@ -377,7 +387,7 @@ def _write_edge(
     dst_zone = page.nodes[e.dst].node.zone
     src_chain = chain(src_zone) if src_zone else []
     dst_chain = chain(dst_zone) if dst_zone else []
-    common = next((z for z in src_chain if z in dst_chain), "")
+    common = next((z for z in src_chain if z in dst_chain and z in page.zones), "")
     pid, ox, oy = ("1", 0.0, 0.0)
     if common:
         zb = page.zones[common].box
@@ -393,6 +403,7 @@ def _write_edge(
         e.transit,
         page.ramp["arrow"],
         straight=page.prerouted and len(pe.path) == 2,
+        overrides=pe.style_overrides,
     )
     value = tracked(e.label, 0.06) if e.label else ""
     w.cell(
@@ -414,8 +425,101 @@ def _write_edge(
     )
 
 
+def _write_legend_item(w: Writer, item: LegendItem, theme: Theme) -> None:
+    """One legend key: prefix text, swatch cells (built-in or custom, ADR 0015) and the label."""
+    e = item.entry
+    key_attrs = {"dd-role": "legend", "dd-legend-key": e.key}
+    if e.prefix and item.prefix is not None:
+        w.cell(
+            f"dd-{item.id}-prefix",
+            value=tracked(e.prefix.upper(), 0.08),
+            style=styles.text_style(theme, "legend", 8),
+            vertex=True,
+            geometry=geom(item.prefix),
+            user={"dd-role": "legend"},
+        )
+    if not e.swatches:
+        w.cell(
+            f"dd-{item.id}",
+            style=styles.legend_swatch(theme, e.kind, e.key),
+            vertex=True,
+            geometry=geom(item.swatches[0]),
+            user=key_attrs,
+        )
+    for j, (sw, box) in enumerate(zip(e.swatches, item.swatches, strict=False)):
+        cid = f"dd-{item.id}" if j == 0 else f"dd-{item.id}-{j + 1}"
+        off_grid = any(v != round(v) or round(v) % 4 for v in (box.x, box.y, box.w, box.h))
+        user = {
+            **key_attrs,
+            "dd-deco": "1",
+            "dd-legend-custom": "1",
+            **({"dd-mark": "1"} if off_grid else {}),
+        }
+        if len(sw.points) >= 2:
+            w.cell(
+                cid,
+                style=sw.style,
+                edge=True,
+                geometry=free_edge_geom([(box.x + px, box.y + py) for px, py in sw.points]),
+                user=user,
+            )
+        elif sw.style:
+            w.cell(
+                cid,
+                value=sw.label,
+                style=sw.style,
+                vertex=True,
+                geometry=geom(box),
+                connectable=False,
+                user=user,
+            )
+        for k, (ob, ostyle) in enumerate(sw.overlay):
+            w.cell(
+                f"{cid}-o{k + 1}",
+                style=ostyle,
+                vertex=True,
+                geometry=geom(Box(box.x + ob.x, box.y + ob.y, ob.w, ob.h)),
+                connectable=False,
+                user={**key_attrs, "dd-deco": "1", "dd-legend-custom": "1", "dd-mark": "1"},
+            )
+    if e.label and item.text is not None:
+        w.cell(
+            f"dd-{item.id}-text",
+            value=tracked(e.label.upper(), 0.08),
+            style=styles.text_style(theme, "legend", 8),
+            vertex=True,
+            geometry=geom(item.text),
+            user={"dd-role": "legend"},
+        )
+
+
 def _write_extra(w: Writer, x: ExtraCell, page: Page, theme: Theme) -> None:
     parent = f"dd-{x.parent}" if x.parent else "1"
+    if x.style and len(x.points) >= 2:
+        user = {"dd-role": x.role, "dd-deco": "1", **({"dd-mark": "1"} if x.mark else {}), **x.user}
+        w.cell(
+            f"dd-{x.id}",
+            value=x.label if x.html else (esc(x.label) if x.label else ""),
+            style=x.style,
+            parent=parent,
+            edge=True,
+            geometry=free_edge_geom(x.points),
+            user=user,
+        )
+        return
+    if x.style:
+        user = {"dd-role": x.role, "dd-deco": "1", **({"dd-mark": "1"} if x.mark else {}), **x.user}
+        w.cell(
+            f"dd-{x.id}",
+            value=x.label if x.html else (esc(x.label) if x.label else ""),
+            style=x.style,
+            parent=parent,
+            vertex=True,
+            geometry=geom(x.box),
+            connectable=False,
+            user=user,
+        )
+        return
     if x.role == "fragment":
         value = tracked(x.label, 0.08)
     elif x.role == "guard":
